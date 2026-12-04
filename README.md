@@ -1,9 +1,6 @@
 # Lunar Network Design
 This is done for the NASA moon base challenge. 
 
-Software (primarily this repo) was developed and maintained by Rémy. 
-Hardware was developed and designed by Orion 
-
 ## Initial Concept 
 
 The first challenge before building hardware or getting into technical requirements is determining what infrastructure is required. In essence, where do you put such infrastructure on the moon? 
