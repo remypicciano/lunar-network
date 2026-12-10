@@ -1,5 +1,12 @@
+# Local lunar DEM data
 topography/
-topography/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
 .ipynb_checkpoints/
-topography/
-.ipynb_checkpoints/
+
+# OS
+.DS_Store
