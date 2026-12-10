@@ -1,6 +1,9 @@
 # Lunar Network Design
 This is done for the NASA moon base challenge. 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 007ff62 (fix: reorg)
 ## Initial Concept 
 
 The first challenge before building hardware or getting into technical requirements is determining what infrastructure is required. In essence, where do you put such infrastructure on the moon? 
@@ -15,3 +18,27 @@ To achieve this, we modeled the terrain surface of the moon on a 3D plane to hel
 
 The first problem is that any two pairs of antenna must have a clear line-of-sight for signals to be visible between one another. Moreover, construction feasibility can be determined using slope gradients of mountains and craters. The general rule of thumb is, the higher the altitude the better, since this also, in turn, helps enhance the line of sight. However, practicality is a major concern. If a slope is too steep, antennae can be structurally unsound, unresilient to storms, and difficult to construct. 
 
+## Finding Eligible Surfaces
+
+As aforementioned, not every surface on the south pole is eligible for a piece of infrastructure. The simplest, though not most efficient, design is to take two random pixels from the geospatial construction, and run a few tests. Are their individual slope gradients too steep? Is the deviation of their slope gradient too high (roughness)? Is the area just too high for NASA to realistically reach? Is there a clear LOS? While this would be the simplest, being high schoolers, Orion and I don't have the compute neccessary to map these areas before we graduate high school. Thus, we take a piecemeal approach. 
+  
+### Slope Gradient 
+
+Finding the slope gradient of an 80x80 area (or one pixel) is one of the easiest ways to quickly remove areas that are unsuitable for infrastructure. Because our mesh effectively consists of small squares, we find what's called a localized gradient. Imagine a 3 x 3 grid, each 80 x 80 meters for a total of 9 grids. Let's say it has a center square denoted by some point $$P = (X, Y, Z)$$We first find the radial normal to that point $P$. This is effectively just the angle from the center to that vertex. Let's say the center of the moon is denoted by
+$$C = (X, Y, Z)$$
+Since it is the center, $C=(0,0,0)$. Thus, the distance (or length) from $P$ to $C$ is: 
+$$r=P-C$$
+$$\implies r=P = (X, Y, Z)$$
+Next we want to find the length–or magnitude–of his vector. $$\|r\|=\sqrt{X^2 +Y^2+Z^2}$$
+So we can normalize the vector (make into a unit vector):
+$$n_\text{radial} = \frac{r}{\|r\|}$$
+This **solely** indicates the direction from the center of the moon to a point $P$.
+
+
+***More difficult to visualize***
+
+Imagine some spherical chunk of the moon for a moment. At that same point $P$, there is a horizontal and vertical displacement vector. Let's say $a$ is the horizontal vector, where $a =P_{right}-P_{left}$. Then for the vertical, $b = P_{below}-P{right}$. Note: the displacement vector captures length and direction, but we only care about direction since we normalize these vectors anyway: 
+$$n_{terrain}=\frac{a\times b}{\|a\times b\|}$$
+Finding the normalized cross multiple finds use the perpendicular vector to the vertical and horizontal component, which is $n_{terrain}$.
+
+Then simply, to find the slope angle between terrain: $$\theta=\cos^{-1}(n_{terrain}\times n_{radial})$$

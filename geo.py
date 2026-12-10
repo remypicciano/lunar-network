@@ -1,9 +1,37 @@
-import matplotlib as plt
-import rasterio
-from rasterio.plot import show 
+"""Render the lunar south-polar DEM as a flat 3D mesh."""
 
-file = r'/Users/remy/Documents/Lunar Network/topography/LDEM_80S_80MPP_ADJ.tiff'
+from __future__ import annotations
 
-with rasterio.open(file) as img:
-	show(img)
-	plt.show()
+from pathlib import Path
+
+import pyvista as pv
+
+from lunar_surface import LunarSurface
+from rendering import render_lunar_surface
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+DEM_PATH = PROJECT_ROOT / "topography" / "LDEM_80S_80MPP_ADJ.tiff"
+
+ZSCALE = 3.0
+WINDOW_SIZE = (1600, 1100)
+BACKGROUND = "black"
+OFF_SCREEN = False
+
+
+def main() -> pv.Plotter:
+    pv.OFF_SCREEN = OFF_SCREEN
+    pv.set_jupyter_backend(None)
+
+    surface = LunarSurface.from_geotiff(DEM_PATH)
+    return render_lunar_surface(
+        surface,
+        zscale=ZSCALE,
+        window_size=WINDOW_SIZE,
+        off_screen=OFF_SCREEN,
+        show=True,
+        background=BACKGROUND,
+    )
+
+
+if __name__ == "__main__":
+    main()
