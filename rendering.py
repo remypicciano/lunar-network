@@ -1,111 +1,351 @@
-"""Render a `LunarSurface` as the current flat PyVista surface."""
-
-from __future__ import annotations
-
-from pathlib import Path
 
 import numpy as np
-import pyvista as pv
+import matplotlib.pyplot as plt
+
+from matplotlib.colors import ListedColormap
+from matplotlib.patches import Patch
+from pathlib import Path
 
 from lunar_surface import LunarSurface
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-DEM_PATH = PROJECT_ROOT / "topography" / "LDEM_80S_80MPP_ADJ.tiff"
-ZSCALE = 3.0
-WINDOW_SIZE = (1600, 1100)
-BACKGROUND = "black"
-OFF_SCREEN = False
+
+# ==================================================
+# CONFIGURATION
+# ==================================================
+
+DATA_PATH = Path(__file__).resolve().parent / "gradient_data.npz"
+
+OUTPUT_PATH = (
+    Path(__file__).resolve().parent
+    / "figures"
+    / "lunar_slope_eligibility_2d.png"
+)
+
+# Original elevation color palette.
+TERRAIN_CMAP = "bone"
+
+# Red overlay settings.
+INELIGIBLE_COLOR = "#ff2020"
+OVERLAY_OPACITY = 0.75
+
+# Percentile clipping improves visual contrast.
+COLOR_PERCENTILES = (2, 98)
+
+# Figure dimensions.
+FIGURE_SIZE = (14, 12)
+OUTPUT_DPI = 300
 
 
-def geotiff_texture_image(arr) -> np.ndarray:
-    """Convert GeoTIFF bands `(bands,H,W)` to uint8 image; percentile 1/99 scaling."""
-    if arr.shape[0] >= 3:
-        img = np.moveaxis(arr[:3], 0, -1).astype(np.float32)
-        out = np.empty_like(img)
-        for k in range(3):
-            ch = img[:, :, k]
-            finite = np.isfinite(ch)
-            lo = np.percentile(ch[finite], 1)
-            hi = np.percentile(ch[finite], 99)
-            out[:, :, k] = np.clip((ch - lo) / max(hi - lo, 1e-9) * 255, 0, 255)
-        return np.nan_to_num(out, nan=0.0).astype(np.uint8)
+# ==================================================
+# CREATE 2D TERRAIN IMAGE
+# ==================================================
 
-    band = arr[0].astype(np.float32)
-    finite = np.isfinite(band)
-    lo = float(np.percentile(band[finite], 1))
-    hi = float(np.percentile(band[finite], 99))
-    gray = np.clip((band - lo) / max(hi - lo, 1e-9) * 255, 0, 255)
-    gray = np.nan_to_num(gray, nan=0.0).astype(np.uint8)
-    return np.stack([gray, gray, gray], axis=-1)
+def create_terrain_image(surface, slope_eligible):
 
+    elevation = surface.elevation
 
-def render_lunar_surface(
-    surface: LunarSurface,
-    *,
-    zscale: float = 3.0,
-    window_size: tuple[int, int] = (1600, 1100),
-    off_screen: bool = False,
-    show: bool = True,
-    background: str = "black",
-) -> pv.Plotter:
-    """Render current flat `LunarSurface`; no infrastructure, LOS, slope, spherical render, or output export."""
-    mesh = surface.to_pyvista_mesh()
-    mesh = mesh.texture_map_to_plane(use_bounds=True, inplace=False)
-    mesh.compute_normals(cell_normals=False, point_normals=True, split_vertices=False, inplace=True)
+    # --------------------------------------------------
+    # VALIDATE DIMENSIONS
+    # --------------------------------------------------
 
-    texture_array = surface.source_bands if surface.source_bands is not None else surface.elevation[None, :, :]
-    texture = pv.Texture(geotiff_texture_image(texture_array))
+    if slope_eligible.shape != elevation.shape:
 
-    plotter = pv.Plotter(off_screen=off_screen, window_size=window_size)
-    plotter.set_background(background)
+        raise ValueError(
+            "Slope eligibility dimensions do not match DEM."
+        )
 
-    plotter.add_mesh(
-        mesh,
-        texture=texture,
-        scalars=None,
-        show_edges=False,
-        smooth_shading=True,
-        split_sharp_edges=True,
-        feature_angle=30,
-        lighting=True,
-        ambient=0.2,
-        diffuse=1.0,
-        specular=0.1,
-        render=False,
+    # --------------------------------------------------
+    # IDENTIFY VALID PIXELS
+    # --------------------------------------------------
+
+    valid = np.isfinite(elevation)
+
+    if not np.any(valid):
+        raise ValueError("No valid DEM pixels found.")
+
+    # --------------------------------------------------
+    # IDENTIFY INELIGIBLE PIXELS
+    # --------------------------------------------------
+
+    # A pixel is highlighted only if:
+    # 1. It has valid elevation data.
+    # 2. It fails the slope eligibility test.
+
+    ineligible = valid & ~slope_eligible
+
+    # --------------------------------------------------
+    # DETERMINE ELEVATION COLOR RANGE
+    # --------------------------------------------------
+
+    # Sample the raster to estimate color limits without
+    # requiring another full-size copy of the DEM.
+
+    elevation_sample = elevation[::10, ::10]
+
+    elevation_sample = elevation_sample[
+        np.isfinite(elevation_sample)
+    ]
+
+    elevation_min, elevation_max = np.percentile(
+        elevation_sample,
+        COLOR_PERCENTILES
     )
 
-    plotter.set_scale(xscale=1, yscale=1, zscale=zscale, reset_camera=False, render=False)
-    plotter.add_axes()
-    plotter.show_grid(
-        xtitle="X (meters)",
-        ytitle="Y (meters)",
-        ztitle=f"Elevation (meters; z x{zscale} rendering)",
+    # --------------------------------------------------
+    # CREATE FIGURE
+    # --------------------------------------------------
+
+    fig, ax = plt.subplots(
+        figsize=FIGURE_SIZE
     )
 
-    plotter.camera_position = "iso"
-    plotter.reset_camera()
-    plotter.reset_camera_clipping_range()
-    plotter.render()
+    # --------------------------------------------------
+    # LAYER 1: ORIGINAL LUNAR ELEVATION IMAGE
+    # --------------------------------------------------
 
-    if show:
-        plotter.show(auto_close=False)
+    terrain = ax.imshow(
+        elevation,
 
-    return plotter
+        cmap=TERRAIN_CMAP,
+
+        vmin=elevation_min,
+        vmax=elevation_max,
+
+        interpolation="nearest",
+
+        origin="upper"
+    )
+
+    # --------------------------------------------------
+    # LAYER 2: INELIGIBLE PIXEL OVERLAY
+    # --------------------------------------------------
+
+    # Mask every pixel that should not be highlighted.
+    # The remaining pixels are displayed in red.
+
+    overlay = np.ma.masked_where(
+        ~ineligible,
+        ineligible
+    )
+
+    red_cmap = ListedColormap([
+        INELIGIBLE_COLOR
+    ])
+
+    ax.imshow(
+        overlay,
+
+        cmap=red_cmap,
+
+        vmin=0,
+        vmax=1,
+
+        alpha=OVERLAY_OPACITY,
+
+        interpolation="nearest",
+
+        origin="upper"
+    )
+
+    # --------------------------------------------------
+    # COLOR BAR
+    # --------------------------------------------------
+
+    colorbar = fig.colorbar(
+        terrain,
+        ax=ax,
+        fraction=0.035,
+        pad=0.025
+    )
+
+    colorbar.set_label(
+        "Elevation (m)",
+        fontsize=12
+    )
+
+    # --------------------------------------------------
+    # LEGEND
+    # --------------------------------------------------
+
+    legend_elements = [
+        Patch(
+            facecolor=INELIGIBLE_COLOR,
+            alpha=OVERLAY_OPACITY,
+            label="Ineligible terrain"
+        )
+    ]
+
+    ax.legend(
+        handles=legend_elements,
+        loc="upper right",
+        framealpha=0.9,
+        fontsize=11
+    )
+
+    # --------------------------------------------------
+    # TITLES AND LABELS
+    # --------------------------------------------------
+
+    ax.set_title(
+        "LUNAR TERRAIN | SLOPE ELIGIBILITY",
+        fontsize=16,
+        pad=15
+    )
+
+    ax.set_xlabel("DEM Column (pixels)")
+    ax.set_ylabel("DEM Row (pixels)")
+
+    ax.set_aspect("equal")
+
+    # --------------------------------------------------
+    # STATISTICS
+    # --------------------------------------------------
+
+    total_valid = np.count_nonzero(valid)
+
+    total_eligible = np.count_nonzero(
+        valid & slope_eligible
+    )
+
+    total_ineligible = np.count_nonzero(ineligible)
+
+    percentage_ineligible = (
+        100 * total_ineligible / total_valid
+        if total_valid > 0 else 0
+    )
+
+    statistics = (
+        f"Valid pixels: {total_valid:,}\n"
+        f"Eligible: {total_eligible:,}\n"
+        f"Ineligible: {total_ineligible:,}\n"
+        f"Ineligible: {percentage_ineligible:.2f}%"
+    )
+
+    ax.text(
+        0.02,
+        0.02,
+        statistics,
+
+        transform=ax.transAxes,
+
+        color="white",
+
+        fontsize=10,
+
+        verticalalignment="bottom",
+
+        bbox={
+            "facecolor": "black",
+            "alpha": 0.7,
+            "pad": 8
+        }
+    )
+
+    plt.tight_layout()
+
+    return fig
 
 
-def main() -> pv.Plotter:
-    pv.OFF_SCREEN = OFF_SCREEN
-    pv.set_jupyter_backend(None)
+# ==================================================
+# MAIN
+# ==================================================
 
-    surface = LunarSurface.from_geotiff(DEM_PATH)
-    return render_lunar_surface(
+def main():
+
+    # --------------------------------------------------
+    # LOAD LUNAR SURFACE
+    # --------------------------------------------------
+
+    print("Loading lunar DEM...")
+
+    surface = LunarSurface.from_geotiff()
+
+    # --------------------------------------------------
+    # LOAD SLOPE DATA
+    # --------------------------------------------------
+
+    if not DATA_PATH.exists():
+
+        raise FileNotFoundError(
+            f"Could not find gradient data: {DATA_PATH}"
+        )
+
+    print("Loading slope eligibility data...")
+
+    with np.load(DATA_PATH) as data:
+
+        slope_eligible = data["slope_eligible"]
+
+    # --------------------------------------------------
+    # VALIDATE
+    # --------------------------------------------------
+
+    if slope_eligible.shape != surface.shape:
+
+        raise ValueError(
+            "Slope data and DEM dimensions do not match."
+        )
+
+    # --------------------------------------------------
+    # PRINT STATISTICS
+    # --------------------------------------------------
+
+    valid = np.isfinite(surface.elevation)
+
+    total_valid = np.count_nonzero(valid)
+
+    total_eligible = np.count_nonzero(
+        slope_eligible & valid
+    )
+
+    total_ineligible = np.count_nonzero(
+        ~slope_eligible & valid
+    )
+
+    print("\n--- SLOPE ELIGIBILITY ---")
+
+    print(f"Valid DEM pixels: {total_valid:,}")
+    print(f"Eligible pixels: {total_eligible:,}")
+    print(f"Ineligible pixels: {total_ineligible:,}")
+
+    print(
+        f"Eligible terrain: "
+        f"{100 * total_eligible / total_valid:.2f}%"
+    )
+
+    print(
+        f"Ineligible terrain: "
+        f"{100 * total_ineligible / total_valid:.2f}%"
+    )
+
+    # --------------------------------------------------
+    # GENERATE IMAGE
+    # --------------------------------------------------
+
+    print("\nGenerating 2D lunar terrain image...")
+
+    fig = create_terrain_image(
         surface,
-        zscale=ZSCALE,
-        window_size=WINDOW_SIZE,
-        off_screen=OFF_SCREEN,
-        show=True,
-        background=BACKGROUND,
+        slope_eligible
     )
+
+    # --------------------------------------------------
+    # SAVE IMAGE
+    # --------------------------------------------------
+
+    fig.savefig(
+        OUTPUT_PATH,
+        dpi=OUTPUT_DPI,
+        bbox_inches="tight"
+    )
+
+    print(f"\nImage saved to:\n{OUTPUT_PATH}")
+
+    # --------------------------------------------------
+    # DISPLAY IMAGE
+    # --------------------------------------------------
+
+    plt.show()
 
 
 if __name__ == "__main__":

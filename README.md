@@ -72,3 +72,10 @@ Then simply, to find the slope angle between terrain:
 $$
 \theta = \cos^{-1}(n_{\text{terrain}} \cdot n_{\text{radial}})
 $$
+
+Using this, we can determine if a pixel (again: an 80 x 80 meter area) is too steep for infrastructure. From there, we create a list of the index of these pixels, using `row` and `col`, and store it in a `numpy bool array`, where the `row` and `col` of a `boolean` is mapped with the same index to a pixel on the geotiff file. Thus, we are left with every single pixel on the geotiff file being deemed eligible or ineligible for infrastructure. Moreover, for future iterations and filters, we can simply skip areas that are already unsuitable for antennae, and move to only those that are and pass them through more parameters. 
+
+***A rendering of the geotiff files that renders each ineligible location as red***
+
+![Figure 1](figures/lunar_slope_eligibility_2d.png)
+These results make sense, since most of the ineligible areas tend to surround areas of extreme elevation – craters or mountains primarily.
