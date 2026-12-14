@@ -4,13 +4,19 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 import pyvista as pv
 import rasterio
 from pyproj import CRS, Transformer
-from rasterio.transform import Affine
+from rasterio.enums import Resampling
+from rasterio.transform import Affine, array_bounds
+
+from sites import sample_points
+
+if TYPE_CHECKING:
+    from sites import SiteRegistry
 
 MOON_RADIUS_M = 1_737_400.0
 PIXEL_CENTER_OFFSET = 0.5 # This is to find the perfect center of a pixel.
@@ -106,6 +112,11 @@ class LunarSurface:
     height: int = 0
     row_indices: np.ndarray = field(default_factory=lambda: np.array([]))
     col_indices: np.ndarray = field(default_factory=lambda: np.array([]))
+    # Optional 5 m site registry; when present, height queries use the finest
+    # raster covering the point and fall back to this master DEM elsewhere.
+    sites: "SiteRegistry | None" = None
+    projected_to_geographic: Transformer | None = None
+    geographic_to_projected: Transformer | None = None
 
     DEFAULT_PATH: ClassVar[Path] = (
         Path(__file__).resolve().parent
@@ -114,22 +125,50 @@ class LunarSurface:
     )
 
     @classmethod
-    def from_geotiff(cls, path: str | Path | None = None, body_radius: float = MOON_RADIUS_M) -> "LunarSurface":
-        """Read DEM + build planar render vertices/faces + spherical XYZ + local tangent vectors."""
+    def from_geotiff(
+        cls,
+        path: str | Path | None = None,
+        body_radius: float = MOON_RADIUS_M,
+        *,
+        stride: int = 1,
+    ) -> "LunarSurface":
+        """Read DEM + build planar render vertices/faces + spherical XYZ + local tangent vectors.
+
+        ``stride`` decimates the raster on read (e.g. ``stride=4`` keeps every
+        4th sample) to bound memory for 3D previews. The georeferencing is
+        scaled to match, so heights/coordinates stay correct.
+        """
         raster_path = Path(path).expanduser().resolve() if path is not None else cls.DEFAULT_PATH
+        stride = max(1, int(stride))
 
         with rasterio.open(raster_path) as dem:
-            elevation = dem.read(1).astype(np.float32)
-            source_bands = dem.read().astype(np.float32)
-            transform = dem.transform
+            if stride > 1:
+                out_height = (dem.height + stride - 1) // stride
+                out_width = (dem.width + stride - 1) // stride
+                elevation = dem.read(
+                    1,
+                    out_shape=(out_height, out_width),
+                    resampling=Resampling.bilinear,
+                ).astype(np.float32)
+                source_bands = dem.read(
+                    out_shape=(dem.count, out_height, out_width),
+                    resampling=Resampling.bilinear,
+                ).astype(np.float32)
+                transform = dem.transform * Affine.scale(stride, stride)
+                width, height = out_width, out_height
+                resolution = (abs(transform.a), abs(transform.e))
+                bounds = array_bounds(height, width, transform)
+            else:
+                elevation = dem.read(1).astype(np.float32)
+                source_bands = dem.read().astype(np.float32)
+                transform = dem.transform
+                width, height = dem.width, dem.height
+                resolution = dem.res
+                bounds = tuple(dem.bounds)
             crs = dem.crs
             nodata = dem.nodata
             units = dem.units
             tags = dem.tags()
-            bounds = tuple(dem.bounds)
-            resolution = dem.res
-            width = dem.width
-            height = dem.height
             src_crs = CRS.from_wkt(crs.to_wkt())
 
         rows, cols = elevation.shape
@@ -160,6 +199,7 @@ class LunarSurface:
 
         geo_crs = src_crs.geodetic_crs
         projected_to_geographic = Transformer.from_crs(src_crs, geo_crs, always_xy=True)
+        geographic_to_projected = Transformer.from_crs(geo_crs, src_crs, always_xy=True)
         lon_flat, lat_flat = projected_to_geographic.transform(x.ravel(), y.ravel())
         lon = np.asarray(lon_flat, dtype=np.float64).reshape(rows, cols)
         lat = np.asarray(lat_flat, dtype=np.float64).reshape(rows, cols)
@@ -233,7 +273,51 @@ class LunarSurface:
             height=height,
             row_indices=row_indices,
             col_indices=col_indices,
+            projected_to_geographic=projected_to_geographic,
+            geographic_to_projected=geographic_to_projected,
         )
+
+    # ------------------------------------------------------------------ 5 m site
+    def attach_sites(self, registry: "SiteRegistry") -> "LunarSurface":
+        """Attach the 5 m site registry so queries use the finest coverage."""
+        self.sites = registry
+        return self
+
+    def height_at_xy(self, x, y, *, bilinear: bool = False) -> tuple[np.ndarray, np.ndarray]:
+        """Terrain height (m) and site id at projected ``x, y``.
+
+        Uses a 5 m site tile where one covers the point, otherwise this master
+        DEM. Returned arrays match the input shape.
+        """
+        x = np.asarray(x, dtype=np.float64)
+        y = np.asarray(y, dtype=np.float64)
+        out = np.full(x.shape, np.nan, dtype=np.float32)
+        ids = np.zeros(x.shape, dtype=np.uint8)
+
+        if self.sites is not None:
+            fine, ids = self.sites.sample_height(x, y, bilinear=bilinear)
+            out = np.asarray(fine, dtype=np.float32).copy()
+
+        missing = ~np.isfinite(out)
+        if missing.any():
+            out[missing] = sample_points(
+                self.path, x[missing], y[missing], self.transform, bilinear=bilinear
+            )
+            ids[missing] = 0
+        return out, ids
+
+    def height_at_lonlat(self, lon, lat, *, bilinear: bool = False) -> tuple[np.ndarray, np.ndarray]:
+        """Terrain height (m) and site id at geographic longitude/latitude."""
+        if self.geographic_to_projected is None:
+            raise RuntimeError("This surface has no geographic transformer")
+        x, y = self.geographic_to_projected.transform(lon, lat)
+        return self.height_at_xy(np.asarray(x), np.asarray(y), bilinear=bilinear)
+
+    def site_at_xy(self, x, y) -> np.ndarray:
+        """Site id at projected coordinates (0 = outside the 5 m regions)."""
+        if self.sites is None:
+            return np.zeros(np.asarray(x).shape, dtype=np.uint8)
+        return self.sites.site_at(x, y)
 
     @property
     def shape(self) -> tuple[int, int]:

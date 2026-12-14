@@ -13,6 +13,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 DEM_PATH = PROJECT_ROOT / "topography" / "LDEM_80S_80MPP_ADJ.tiff"
 
 ZSCALE = 3.0
+STRIDE = 4
 WINDOW_SIZE = (1600, 1100)
 BACKGROUND = "black"
 OFF_SCREEN = False
@@ -22,10 +23,12 @@ def main() -> pv.Plotter:
     pv.OFF_SCREEN = OFF_SCREEN
     pv.set_jupyter_backend(None)
 
-    surface = LunarSurface.from_geotiff(DEM_PATH)
+    # Decimate on read so the preview doesn't need the full 58 M-point surface.
+    surface = LunarSurface.from_geotiff(DEM_PATH, stride=STRIDE)
     return render_lunar_surface(
         surface,
         zscale=ZSCALE,
+        stride=1,
         window_size=WINDOW_SIZE,
         off_screen=OFF_SCREEN,
         show=True,

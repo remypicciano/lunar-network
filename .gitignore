@@ -1,12 +1,1 @@
-# Local lunar DEM data
-topography/
-
-# Python
-__pycache__/
-*.py[cod]
-
-# Jupyter
-.ipynb_checkpoints/
-
-# OS
-.DS_Store
+gradient_data.npz
