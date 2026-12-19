@@ -350,7 +350,6 @@ def backbone_paths(nodes, edges, selected: list[int]):
     path_edges = [by_pair[p] for p in sorted(path_pairs) if p in by_pair]
     return path_edges, sorted(relays)
 
-
 # ----------------------------------------------------------------------------- build
 def _sanitize(name: str) -> str:
     cleaned = re.sub(r"[^A-Za-z0-9_-]+", "_", name.strip()).strip("_")
