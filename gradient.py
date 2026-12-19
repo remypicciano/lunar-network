@@ -1,6 +1,10 @@
 
+from pathlib import Path
+
 import numpy as np
 from lunar_surface import LunarSurface
+
+OUT_PATH = Path(__file__).resolve().parent / "data" / "derived" / "gradient_data.npz"
 
 
 def calculate_slope(surface, max_slope_deg=15.0):
@@ -73,8 +77,9 @@ def main():
     )
 
     # Save results to an NPZ file.
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
-        "gradient_data.npz",
+        OUT_PATH,
         slope_angles=angles,
         slope_eligible=eligible
     )

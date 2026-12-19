@@ -1,1 +1,25 @@
+# Local lunar DEM data
+data/topography/
+data/lola_5mpp/
+
+# Generated caches / datasets (regenerate with pipeline.py / design.py)
 gradient_data.npz
+data/derived/eligible_sites.npz
+data/derived/areas_5m/
+data/derived/placement_edges.jsonl
+data/derived/design/*/placement_edges.jsonl
+data/derived/design/*/areas_5m/
+data/derived/design/_areas/*/areas_5m/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Jupyter workspace state
+.jupyter/

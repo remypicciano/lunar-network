@@ -26,7 +26,7 @@ AREAS_INDEX_PATH = Path(__file__).resolve().parent / "data" / "derived" / "areas
 # CONFIGURATION
 # ==================================================
 
-DATA_PATH = Path(__file__).resolve().parent / "gradient_data.npz"
+DATA_PATH = Path(__file__).resolve().parent / "data" / "derived" / "gradient_data.npz"
 
 OUTPUT_PATH = (
     Path(__file__).resolve().parent
@@ -888,6 +888,7 @@ def export_eligible_html(
     areas_index: dict,
     out_path: str | Path = ELIGIBLE_HTML_PATH,
     *,
+    eligible_path: str | Path = ELIGIBLE_AREAS_PATH,
     stride: int = 1,
     **kwargs,
 ) -> Path:
@@ -897,13 +898,14 @@ def export_eligible_html(
 
     step = max(1, int(stride))
     shape = surface.elevation[::step, ::step].shape
-    eligible = _load_eligible_band(shape)
+    eligible = _load_eligible_band(shape, Path(eligible_path))
     present_ids = set(int(v) for v in np.unique(eligible) if v != 0)
 
     plotter = render_eligible_surface(
         surface,
         registry,
         areas_index,
+        eligible_path=eligible_path,
         stride=stride,
         off_screen=True,
         show=False,
@@ -931,13 +933,23 @@ def export_eligible_html(
 def main_areas(
     screenshot: str | Path | None = ELIGIBLE_3D_PATH,
     html_path: str | Path | None = ELIGIBLE_HTML_PATH,
+    areas_index_path: str | Path = AREAS_INDEX_PATH,
 ) -> None:
-    """Render the filtered eligible areas to PNG + interactive HTML."""
+    """Render the filtered eligible areas to PNG + interactive HTML.
+
+    ``areas_index_path`` selects which stored chunk parameterisation to draw
+    (default: ``data/derived/areas_index.json``); its ``master_raster`` entry
+    locates the matching 80 m display summary.
+    """
     from areas import load_areas_index
     from sites import SiteRegistry
 
+    root = Path(__file__).resolve().parent
     registry = SiteRegistry.from_directory()
-    areas_index = load_areas_index()
+    areas_index = load_areas_index(areas_index_path)
+    eligible_path = Path(areas_index.get("master_raster") or ELIGIBLE_AREAS_PATH)
+    if not eligible_path.is_absolute():
+        eligible_path = root / eligible_path
 
     if html_path is not None:
         print("Loading lunar DEM for eligible-area HTML...")
@@ -948,6 +960,7 @@ def main_areas(
             registry,
             areas_index,
             html_path,
+            eligible_path=eligible_path,
             stride=1,
             zscale=DEFAULT_3D_ZSCALE,
             window_size=(1600, 1100),
@@ -963,6 +976,7 @@ def main_areas(
             surface,
             registry,
             areas_index,
+            eligible_path=eligible_path,
             zscale=DEFAULT_3D_ZSCALE,
             window_size=(1600, 1100),
             off_screen=True,
@@ -1053,12 +1067,18 @@ def render_placement_surface(
 
     span = float(max(np.ptp(grid[:, :, 0]), np.ptp(grid[:, :, 1])))
     stations = placement.get("stations", [])
+    relays = placement.get("relays", [])
     by_candidate = {int(s["candidate_id"]): s for s in stations}
+    for relay in relays:  # intermediate path nodes (design.py backbone paths)
+        by_candidate[int(relay["candidate_id"])] = relay
     mast_m = float(placement.get("config", {}).get("mast_m", 10.0))
 
     def station_xyz(station: dict) -> np.ndarray:
         # Terrain mesh z is exaggerated by zscale; station z is true metres.
         return np.array([station["x"], station["y"], station["z"] * zscale], dtype=np.float64)
+
+    def elevated_xyz(point: dict) -> np.ndarray:
+        return station_xyz(point) + np.array([0.0, 0.0, mast_m * zscale])
 
     # Backbone link tubes (slightly arched follow the chord between beacon tops).
     link_meshes: list[pv.PolyData] = []
@@ -1067,10 +1087,8 @@ def render_placement_surface(
         b = by_candidate.get(int(link["j"]))
         if a is None or b is None:
             continue
-        pa = station_xyz(a)
-        pb = station_xyz(b)
-        pa = pa + np.array([0.0, 0.0, mast_m * zscale])
-        pb = pb + np.array([0.0, 0.0, mast_m * zscale])
+        pa = elevated_xyz(a)
+        pb = elevated_xyz(b)
         mid = 0.5 * (pa + pb)
         path = pv.Spline([pa, mid, pb])
         tube = path.tube(radius=span * 0.0009, n_sides=8)
@@ -1098,6 +1116,43 @@ def render_placement_surface(
             scalars="Colors", rgb=True, lighting=False,
         )
 
+    # Relay hops on backbone paths: small amber markers, no mast/sign.
+    if relays:
+        relay_meshes: list[pv.PolyData] = []
+        for relay in relays:
+            dot = pv.Sphere(
+                radius=span * 0.0022,
+                center=elevated_xyz(relay),
+                theta_resolution=10,
+                phi_resolution=8,
+            )
+            _paint(dot, (255, 176, 0))
+            relay_meshes.append(dot)
+        plotter.add_mesh(
+            pv.merge(relay_meshes, merge_points=False),
+            scalars="Colors", rgb=True, lighting=False,
+        )
+
+    # Coverage dots (design.py): green = candidate within one confirmed hop
+    # of a station, red = not yet covered demand.
+    coverage_points = placement.get("coverage_candidates") or []
+    if coverage_points:
+        dot_meshes: list[pv.PolyData] = []
+        for point in coverage_points:
+            rgb_dot = (61, 220, 132) if point.get("covered") else (232, 64, 64)
+            dot = pv.Sphere(
+                radius=span * 0.0014,
+                center=station_xyz(point),
+                theta_resolution=6,
+                phi_resolution=5,
+            )
+            _paint(dot, rgb_dot)
+            dot_meshes.append(dot)
+        plotter.add_mesh(
+            pv.merge(dot_meshes, merge_points=False),
+            scalars="Colors", rgb=True, lighting=False,
+        )
+
     if label_stations and stations:
         normal = np.array([1.0, 1.0, 0.0])
         normal /= np.linalg.norm(normal)
@@ -1112,6 +1167,8 @@ def render_placement_surface(
                 f"score {station['point_score']:.2f} - "
                 f"{len(station.get('backbone_links', []))} link(s)"
             )
+            if station.get("role") == "base":
+                detail = f"BASE - {detail}"
             label, line = _site_callout_mesh(
                 f"ANT-{rank}",
                 station["site_key"],
@@ -1434,15 +1491,22 @@ if __name__ == "__main__":
 
     import sys
 
+    def _flag_value(name, default):
+        if name in sys.argv:
+            i = sys.argv.index(name)
+            if i + 1 < len(sys.argv):
+                return sys.argv[i + 1]
+        return default
+
     if "--3d" in sys.argv:
         main_3d()
     elif "--areas" in sys.argv:
-        main_areas()
+        main_areas(areas_index_path=_flag_value("--areas-index", AREAS_INDEX_PATH))
     elif "--placement" in sys.argv:
         main_placement()
     elif "--all-3d" in sys.argv:
         main_3d()
-        main_areas()
+        main_areas(areas_index_path=_flag_value("--areas-index", AREAS_INDEX_PATH))
         main_placement()
     else:
         main()

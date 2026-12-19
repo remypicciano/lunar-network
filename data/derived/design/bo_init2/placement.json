@@ -1,0 +1,2526 @@
+{
+  "generated_utc": "2026-12-15T18:26:10+00:00",
+  "design_name": "bo_init2",
+  "params": {
+    "name": "bo_init2",
+    "towers": 14,
+    "base_site": "Site04",
+    "base_xy": null,
+    "base_lonlat": null,
+    "band": "X",
+    "freq_ghz": 4.636131440940783,
+    "mast_m": 24.927,
+    "dish_m": 0.4062406455402887,
+    "tx_w": 10,
+    "rate_mbps": 0.8111427306649054,
+    "ebno_required_db": 6.0,
+    "slope_deg": 20,
+    "min_area_km2": 0.01,
+    "conservative": false,
+    "max_toterr_m": null,
+    "rebuild_areas": false,
+    "min_spacing_km": 4.039,
+    "max_range_km": 191.212,
+    "seed": 42,
+    "site_dir": null,
+    "master_dem": null,
+    "top_blobs_per_site": 3,
+    "samples_per_blob": 15,
+    "step_coarse_m": 600.0,
+    "step_fine_m": 75.0,
+    "tier2_cap": 800,
+    "freq_ghz_resolved": 4.636131440940783,
+    "base_description": "best candidate in Site04",
+    "base_candidate_id": 34
+  },
+  "config": {
+    "freq_ghz": 4.636131440940783,
+    "mast_m": 24.927,
+    "dish_m": 0.4062406455402887,
+    "tx_w": 10,
+    "rate_mbps": 0.8111427306649054
+  },
+  "areas_index": "/Users/remy/Documents/Lunar Network/data/derived/areas_index.json",
+  "master_80m_raster": "/Users/remy/Documents/Lunar Network/data/derived/eligible_areas_80m.tif",
+  "weights": {
+    "point": {
+      "slope": 0.35,
+      "uncert": 0.15,
+      "elev": 0.3,
+      "blob": 0.2
+    },
+    "edge": {
+      "margin": 0.5,
+      "dist": 0.2,
+      "quality": 0.3
+    }
+  },
+  "totals": {
+    "candidates_sampled": 1170,
+    "candidates_thinned": 206,
+    "pairs_in_range": 18230,
+    "tier1_clear": 1513,
+    "tier2_checked": 800,
+    "tier2_confirmed": 781,
+    "tier2_rejected": 19,
+    "backbone_path_links": 17,
+    "relays": 4,
+    "total_backbone_km": 1161.66
+  },
+  "coverage": {
+    "covered_candidates": 127,
+    "candidate_count": 206,
+    "coverage_fraction": 0.6165,
+    "weighted_coverage_fraction": 0.6417,
+    "stations": 14,
+    "pool_component_size": 140,
+    "component_sizes": [
+      140,
+      10,
+      3,
+      2,
+      2
+    ]
+  },
+  "stations": [
+    {
+      "rank": 1,
+      "role": "base",
+      "candidate_id": 34,
+      "site_id": 20,
+      "site_key": "Site04",
+      "blob_id": 1,
+      "blob_area_km2": 110.63155,
+      "x": -6442.5,
+      "y": -12997.5,
+      "z": 1538.74,
+      "lon": -153.63366,
+      "lat": -89.52161,
+      "slope_deg": 7.13,
+      "toterr_m": 0.183,
+      "point_score": 0.7883,
+      "score_parts": {
+        "slope": 0.6435,
+        "uncert": 0.8452,
+        "elev": 0.9302,
+        "blob": 0.7861
+      },
+      "selection": {
+        "order": 1,
+        "kind": "base_anchor",
+        "candidate_id": 34,
+        "site_key": "Site04",
+        "point_score": 0.7883,
+        "confirmed_degree": 2,
+        "covered_before": 0,
+        "covered_after": 3,
+        "newly_covered": 3,
+        "via": null
+      },
+      "confirmed_degree": 2,
+      "backbone_links": [
+        {
+          "to_candidate": 13,
+          "to_site": "Site07",
+          "distance_km": 36.42,
+          "min_clearance_m": 26.6,
+          "min_fresnel_ratio": 6.784,
+          "link_margin_db": 55.4,
+          "edge_score": 0.6252
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "role": "station",
+      "candidate_id": 161,
+      "site_id": 21,
+      "site_key": "Site06",
+      "blob_id": 1,
+      "blob_area_km2": 215.434325,
+      "x": 78437.5,
+      "y": 104912.5,
+      "z": 4949.72,
+      "lon": 36.78351,
+      "lat": -85.68218,
+      "slope_deg": 14.27,
+      "toterr_m": 0.529,
+      "point_score": 0.4923,
+      "score_parts": {
+        "slope": 0.2865,
+        "uncert": 0.654,
+        "elev": 0.3815,
+        "blob": 0.8974
+      },
+      "selection": {
+        "order": 2,
+        "kind": "coverage_greedy",
+        "candidate_id": 161,
+        "site_key": "Site06",
+        "point_score": 0.4923,
+        "confirmed_degree": 50,
+        "covered_before": 3,
+        "covered_after": 53,
+        "newly_covered": 50,
+        "demand_gain": 877.0,
+        "weighted_coverage_after": 0.2711,
+        "via": null
+      },
+      "confirmed_degree": 50,
+      "backbone_links": [
+        {
+          "to_candidate": 89,
+          "to_site": "LM2",
+          "distance_km": 75.69,
+          "min_clearance_m": 38.0,
+          "min_fresnel_ratio": 16.365,
+          "link_margin_db": 49.0,
+          "edge_score": 0.6177
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "role": "station",
+      "candidate_id": 88,
+      "site_id": 4,
+      "site_key": "LM1",
+      "blob_id": 1,
+      "blob_area_km2": 320.431825,
+      "x": 15837.5,
+      "y": 452.5,
+      "z": 856.88,
+      "lon": 88.36342,
+      "lat": -89.4775,
+      "slope_deg": 13.11,
+      "toterr_m": 0.301,
+      "point_score": 0.6995,
+      "score_parts": {
+        "slope": 0.3447,
+        "uncert": 0.7684,
+        "elev": 0.9028,
+        "blob": 0.9637
+      },
+      "selection": {
+        "order": 3,
+        "kind": "coverage_greedy",
+        "candidate_id": 88,
+        "site_key": "LM1",
+        "point_score": 0.6995,
+        "confirmed_degree": 28,
+        "covered_before": 53,
+        "covered_after": 75,
+        "newly_covered": 22,
+        "demand_gain": 342.81,
+        "weighted_coverage_after": 0.3722,
+        "via": null
+      },
+      "confirmed_degree": 28,
+      "backbone_links": [
+        {
+          "to_candidate": 52,
+          "to_site": "LM5",
+          "distance_km": 16.23,
+          "min_clearance_m": 25.4,
+          "min_fresnel_ratio": 7.621,
+          "link_margin_db": 62.4,
+          "edge_score": 0.5685
+        },
+        {
+          "to_candidate": 89,
+          "to_site": "LM2",
+          "distance_km": 55.12,
+          "min_clearance_m": 26.1,
+          "min_fresnel_ratio": 8.779,
+          "link_margin_db": 51.8,
+          "edge_score": 0.6105
+        },
+        {
+          "to_candidate": 123,
+          "to_site": "Site23",
+          "distance_km": 111.99,
+          "min_clearance_m": 26.8,
+          "min_fresnel_ratio": 7.948,
+          "link_margin_db": 45.6,
+          "edge_score": 0.6439
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "role": "station",
+      "candidate_id": 4,
+      "site_id": 16,
+      "site_key": "SL2",
+      "blob_id": 1,
+      "blob_area_km2": 347.372975,
+      "x": -46177.5,
+      "y": 17467.5,
+      "z": 1478.39,
+      "lon": -69.27994,
+      "lat": -88.37197,
+      "slope_deg": 3.94,
+      "toterr_m": 0.531,
+      "point_score": 0.8669,
+      "score_parts": {
+        "slope": 0.8028,
+        "uncert": 0.6532,
+        "elev": 0.975,
+        "blob": 0.9772
+      },
+      "selection": {
+        "order": 4,
+        "kind": "coverage_greedy",
+        "candidate_id": 4,
+        "site_key": "SL2",
+        "point_score": 0.8669,
+        "confirmed_degree": 19,
+        "covered_before": 75,
+        "covered_after": 90,
+        "newly_covered": 15,
+        "demand_gain": 274.69,
+        "weighted_coverage_after": 0.4533,
+        "via": null
+      },
+      "confirmed_degree": 19,
+      "backbone_links": [
+        {
+          "to_candidate": 82,
+          "to_site": "Site04",
+          "distance_km": 48.61,
+          "min_clearance_m": 8.9,
+          "min_fresnel_ratio": 2.027,
+          "link_margin_db": 52.8,
+          "edge_score": 0.6018
+        },
+        {
+          "to_candidate": 123,
+          "to_site": "Site23",
+          "distance_km": 107.64,
+          "min_clearance_m": 14.3,
+          "min_fresnel_ratio": 3.535,
+          "link_margin_db": 45.9,
+          "edge_score": 0.645
+        },
+        {
+          "to_candidate": 128,
+          "to_site": "Site23",
+          "distance_km": 110.71,
+          "min_clearance_m": 19.7,
+          "min_fresnel_ratio": 5.434,
+          "link_margin_db": 45.7,
+          "edge_score": 0.6536
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "role": "station",
+      "candidate_id": 128,
+      "site_id": 26,
+      "site_key": "Site23",
+      "blob_id": 1,
+      "blob_area_km2": 232.310125,
+      "x": -9392.5,
+      "y": 121952.5,
+      "z": 4556.56,
+      "lon": -4.40409,
+      "lat": -85.96802,
+      "slope_deg": 16.97,
+      "toterr_m": 0.26,
+      "point_score": 0.5902,
+      "score_parts": {
+        "slope": 0.1517,
+        "uncert": 0.7937,
+        "elev": 0.7869,
+        "blob": 0.91
+      },
+      "selection": {
+        "order": 5,
+        "kind": "coverage_greedy",
+        "candidate_id": 128,
+        "site_key": "Site23",
+        "point_score": 0.5902,
+        "confirmed_degree": 41,
+        "covered_before": 90,
+        "covered_after": 97,
+        "newly_covered": 7,
+        "demand_gain": 133.05,
+        "weighted_coverage_after": 0.4925,
+        "via": null
+      },
+      "confirmed_degree": 41,
+      "backbone_links": [
+        {
+          "to_candidate": 4,
+          "to_site": "SL2",
+          "distance_km": 110.71,
+          "min_clearance_m": 19.7,
+          "min_fresnel_ratio": 5.434,
+          "link_margin_db": 45.7,
+          "edge_score": 0.6536
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "role": "station",
+      "candidate_id": 123,
+      "site_id": 26,
+      "site_key": "Site23",
+      "blob_id": 1,
+      "blob_area_km2": 232.310125,
+      "x": 5402.5,
+      "y": 111997.5,
+      "z": 2943.86,
+      "lon": 2.76168,
+      "lat": -86.30355,
+      "slope_deg": 7.36,
+      "toterr_m": 0.386,
+      "point_score": 0.6076,
+      "score_parts": {
+        "slope": 0.6322,
+        "uncert": 0.7215,
+        "elev": 0.3204,
+        "blob": 0.91
+      },
+      "selection": {
+        "order": 6,
+        "kind": "coverage_greedy",
+        "candidate_id": 123,
+        "site_key": "Site23",
+        "point_score": 0.6076,
+        "confirmed_degree": 35,
+        "covered_before": 97,
+        "covered_after": 102,
+        "newly_covered": 5,
+        "demand_gain": 91.21,
+        "weighted_coverage_after": 0.5194,
+        "via": null
+      },
+      "confirmed_degree": 35,
+      "backbone_links": [
+        {
+          "to_candidate": 4,
+          "to_site": "SL2",
+          "distance_km": 107.64,
+          "min_clearance_m": 14.3,
+          "min_fresnel_ratio": 3.535,
+          "link_margin_db": 45.9,
+          "edge_score": 0.645
+        },
+        {
+          "to_candidate": 88,
+          "to_site": "LM1",
+          "distance_km": 111.99,
+          "min_clearance_m": 26.8,
+          "min_fresnel_ratio": 7.948,
+          "link_margin_db": 45.6,
+          "edge_score": 0.6439
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "role": "station",
+      "candidate_id": 40,
+      "site_id": 21,
+      "site_key": "Site06",
+      "blob_id": 1,
+      "blob_area_km2": 215.434325,
+      "x": 82312.5,
+      "y": 106542.5,
+      "z": 6040.92,
+      "lon": 37.68892,
+      "lat": -85.56223,
+      "slope_deg": 6.5,
+      "toterr_m": 0.158,
+      "point_score": 0.7755,
+      "score_parts": {
+        "slope": 0.6748,
+        "uncert": 0.8635,
+        "elev": 0.7678,
+        "blob": 0.8974
+      },
+      "selection": {
+        "order": 7,
+        "kind": "coverage_greedy",
+        "candidate_id": 40,
+        "site_key": "Site06",
+        "point_score": 0.7755,
+        "confirmed_degree": 43,
+        "covered_before": 102,
+        "covered_after": 106,
+        "newly_covered": 4,
+        "demand_gain": 73.52,
+        "weighted_coverage_after": 0.5411,
+        "via": null
+      },
+      "confirmed_degree": 43,
+      "backbone_links": [
+        {
+          "to_candidate": 52,
+          "to_site": "LM5",
+          "distance_km": 114.43,
+          "min_clearance_m": 13.1,
+          "min_fresnel_ratio": 1.982,
+          "link_margin_db": 45.4,
+          "edge_score": 0.6536
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "role": "station",
+      "candidate_id": 58,
+      "site_id": 26,
+      "site_key": "Site23",
+      "blob_id": 1,
+      "blob_area_km2": 232.310125,
+      "x": -4292.5,
+      "y": 122217.5,
+      "z": 4958.48,
+      "lon": -2.0115,
+      "lat": -85.9687,
+      "slope_deg": 10.07,
+      "toterr_m": 0.508,
+      "point_score": 0.742,
+      "score_parts": {
+        "slope": 0.4967,
+        "uncert": 0.6632,
+        "elev": 0.9555,
+        "blob": 0.91
+      },
+      "selection": {
+        "order": 8,
+        "kind": "coverage_greedy",
+        "candidate_id": 58,
+        "site_key": "Site23",
+        "point_score": 0.742,
+        "confirmed_degree": 5,
+        "covered_before": 106,
+        "covered_after": 110,
+        "newly_covered": 4,
+        "demand_gain": 70.18,
+        "weighted_coverage_after": 0.5618,
+        "via": null
+      },
+      "confirmed_degree": 5,
+      "backbone_links": [
+        {
+          "to_candidate": 82,
+          "to_site": "Site04",
+          "distance_km": 126.77,
+          "min_clearance_m": 3.2,
+          "min_fresnel_ratio": 0.802,
+          "link_margin_db": 44.5,
+          "edge_score": 0.4859
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "role": "station",
+      "candidate_id": 68,
+      "site_id": 16,
+      "site_key": "SL2",
+      "blob_id": 1,
+      "blob_area_km2": 347.372975,
+      "x": -55917.5,
+      "y": 13947.5,
+      "z": 356.48,
+      "lon": -75.9945,
+      "lat": -88.09964,
+      "slope_deg": 8.97,
+      "toterr_m": 0.151,
+      "point_score": 0.7265,
+      "score_parts": {
+        "slope": 0.5515,
+        "uncert": 0.8685,
+        "elev": 0.6925,
+        "blob": 0.9772
+      },
+      "selection": {
+        "order": 9,
+        "kind": "coverage_greedy",
+        "candidate_id": 68,
+        "site_key": "SL2",
+        "point_score": 0.7265,
+        "confirmed_degree": 7,
+        "covered_before": 110,
+        "covered_after": 115,
+        "newly_covered": 5,
+        "demand_gain": 68.9,
+        "weighted_coverage_after": 0.5822,
+        "via": null
+      },
+      "confirmed_degree": 7,
+      "backbone_links": [
+        {
+          "to_candidate": 96,
+          "to_site": "Site11",
+          "distance_km": 26.09,
+          "min_clearance_m": 20.3,
+          "min_fresnel_ratio": 6.931,
+          "link_margin_db": 58.3,
+          "edge_score": 0.5706
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "role": "station",
+      "candidate_id": 122,
+      "site_id": 27,
+      "site_key": "Site42",
+      "blob_id": 1,
+      "blob_area_km2": 318.3931,
+      "x": -114567.5,
+      "y": -59852.5,
+      "z": 2479.5,
+      "lon": -117.58352,
+      "lat": -85.73926,
+      "slope_deg": 17.57,
+      "toterr_m": 0.209,
+      "point_score": 0.6182,
+      "score_parts": {
+        "slope": 0.1216,
+        "uncert": 0.8273,
+        "elev": 0.8635,
+        "blob": 0.9627
+      },
+      "selection": {
+        "order": 10,
+        "kind": "coverage_greedy",
+        "candidate_id": 122,
+        "site_key": "Site42",
+        "point_score": 0.6182,
+        "confirmed_degree": 7,
+        "covered_before": 115,
+        "covered_after": 119,
+        "newly_covered": 4,
+        "demand_gain": 50.49,
+        "weighted_coverage_after": 0.597,
+        "via": null
+      },
+      "confirmed_degree": 7,
+      "backbone_links": [
+        {
+          "to_candidate": 96,
+          "to_site": "Site11",
+          "distance_km": 107.71,
+          "min_clearance_m": 25.4,
+          "min_fresnel_ratio": 10.823,
+          "link_margin_db": 45.9,
+          "edge_score": 0.6391
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "role": "station",
+      "candidate_id": 125,
+      "site_id": 18,
+      "site_key": "Shoemaker",
+      "blob_id": 1,
+      "blob_area_km2": 370.769125,
+      "x": 85582.5,
+      "y": 29312.5,
+      "z": 133.0,
+      "lon": 71.09337,
+      "lat": -87.01739,
+      "slope_deg": 9.56,
+      "toterr_m": 0.366,
+      "point_score": 0.607,
+      "score_parts": {
+        "slope": 0.5218,
+        "uncert": 0.7321,
+        "elev": 0.3897,
+        "blob": 0.9881
+      },
+      "selection": {
+        "order": 11,
+        "kind": "coverage_greedy",
+        "candidate_id": 125,
+        "site_key": "Shoemaker",
+        "point_score": 0.607,
+        "confirmed_degree": 11,
+        "covered_before": 119,
+        "covered_after": 121,
+        "newly_covered": 2,
+        "demand_gain": 38.5,
+        "weighted_coverage_after": 0.6084,
+        "via": null
+      },
+      "confirmed_degree": 11,
+      "backbone_links": [
+        {
+          "to_candidate": 13,
+          "to_site": "Site07",
+          "distance_km": 73.22,
+          "min_clearance_m": 24.6,
+          "min_fresnel_ratio": 8.214,
+          "link_margin_db": 49.3,
+          "edge_score": 0.6312
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "role": "station",
+      "candidate_id": 89,
+      "site_id": 5,
+      "site_key": "LM2",
+      "blob_id": 1,
+      "blob_area_km2": 327.68965,
+      "x": 21177.5,
+      "y": 55322.5,
+      "z": -891.41,
+      "lon": 20.94689,
+      "lat": -88.04667,
+      "slope_deg": 7.9,
+      "toterr_m": 0.263,
+      "point_score": 0.6982,
+      "score_parts": {
+        "slope": 0.605,
+        "uncert": 0.792,
+        "elev": 0.5806,
+        "blob": 0.9675
+      },
+      "selection": {
+        "order": 12,
+        "kind": "coverage_greedy",
+        "candidate_id": 89,
+        "site_key": "LM2",
+        "point_score": 0.6982,
+        "confirmed_degree": 22,
+        "covered_before": 121,
+        "covered_after": 123,
+        "newly_covered": 2,
+        "demand_gain": 38.3,
+        "weighted_coverage_after": 0.6197,
+        "via": null
+      },
+      "confirmed_degree": 22,
+      "backbone_links": [
+        {
+          "to_candidate": 8,
+          "to_site": "Site20v2",
+          "distance_km": 89.16,
+          "min_clearance_m": 22.1,
+          "min_fresnel_ratio": 5.339,
+          "link_margin_db": 47.6,
+          "edge_score": 0.6561
+        },
+        {
+          "to_candidate": 88,
+          "to_site": "LM1",
+          "distance_km": 55.12,
+          "min_clearance_m": 26.1,
+          "min_fresnel_ratio": 8.779,
+          "link_margin_db": 51.8,
+          "edge_score": 0.6105
+        },
+        {
+          "to_candidate": 161,
+          "to_site": "Site06",
+          "distance_km": 75.69,
+          "min_clearance_m": 38.0,
+          "min_fresnel_ratio": 16.365,
+          "link_margin_db": 49.0,
+          "edge_score": 0.6177
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "role": "station",
+      "candidate_id": 13,
+      "site_id": 22,
+      "site_key": "Site07",
+      "blob_id": 1,
+      "blob_area_km2": 248.190225,
+      "x": 29637.5,
+      "y": -17962.5,
+      "z": 1445.89,
+      "lon": 121.21894,
+      "lat": -88.85716,
+      "slope_deg": 6.19,
+      "toterr_m": 0.212,
+      "point_score": 0.8357,
+      "score_parts": {
+        "slope": 0.6905,
+        "uncert": 0.8254,
+        "elev": 0.9533,
+        "blob": 0.9211
+      },
+      "selection": {
+        "order": 13,
+        "kind": "coverage_greedy",
+        "candidate_id": 13,
+        "site_key": "Site07",
+        "point_score": 0.8357,
+        "confirmed_degree": 30,
+        "covered_before": 123,
+        "covered_after": 125,
+        "newly_covered": 2,
+        "demand_gain": 37.46,
+        "weighted_coverage_after": 0.6308,
+        "via": null
+      },
+      "confirmed_degree": 30,
+      "backbone_links": [
+        {
+          "to_candidate": 34,
+          "to_site": "Site04",
+          "distance_km": 36.42,
+          "min_clearance_m": 26.6,
+          "min_fresnel_ratio": 6.784,
+          "link_margin_db": 55.4,
+          "edge_score": 0.6252
+        },
+        {
+          "to_candidate": 52,
+          "to_site": "LM5",
+          "distance_km": 21.89,
+          "min_clearance_m": 26.6,
+          "min_fresnel_ratio": 6.558,
+          "link_margin_db": 59.8,
+          "edge_score": 0.6004
+        },
+        {
+          "to_candidate": 125,
+          "to_site": "Shoemaker",
+          "distance_km": 73.22,
+          "min_clearance_m": 24.6,
+          "min_fresnel_ratio": 8.214,
+          "link_margin_db": 49.3,
+          "edge_score": 0.6312
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "role": "station",
+      "candidate_id": 35,
+      "site_id": 24,
+      "site_key": "Site20",
+      "blob_id": 1,
+      "blob_area_km2": 186.765225,
+      "x": 76377.5,
+      "y": 121387.5,
+      "z": 6281.54,
+      "lon": 32.17827,
+      "lat": -85.27309,
+      "slope_deg": 6.86,
+      "toterr_m": 0.532,
+      "point_score": 0.7883,
+      "score_parts": {
+        "slope": 0.6569,
+        "uncert": 0.6528,
+        "elev": 0.9525,
+        "blob": 0.8736
+      },
+      "selection": {
+        "order": 14,
+        "kind": "coverage_greedy",
+        "candidate_id": 35,
+        "site_key": "Site20",
+        "point_score": 0.7883,
+        "confirmed_degree": 2,
+        "covered_before": 125,
+        "covered_after": 127,
+        "newly_covered": 2,
+        "demand_gain": 36.97,
+        "weighted_coverage_after": 0.6417,
+        "via": null
+      },
+      "confirmed_degree": 2,
+      "backbone_links": [
+        {
+          "to_candidate": 8,
+          "to_site": "Site20v2",
+          "distance_km": 9.66,
+          "min_clearance_m": 28.7,
+          "min_fresnel_ratio": 11.559,
+          "link_margin_db": 66.9,
+          "edge_score": 0.589
+        }
+      ]
+    }
+  ],
+  "selection_provenance": [
+    {
+      "order": 1,
+      "kind": "base_anchor",
+      "candidate_id": 34,
+      "site_key": "Site04",
+      "point_score": 0.7883,
+      "confirmed_degree": 2,
+      "covered_before": 0,
+      "covered_after": 3,
+      "newly_covered": 3,
+      "via": null
+    },
+    {
+      "order": 2,
+      "kind": "coverage_greedy",
+      "candidate_id": 161,
+      "site_key": "Site06",
+      "point_score": 0.4923,
+      "confirmed_degree": 50,
+      "covered_before": 3,
+      "covered_after": 53,
+      "newly_covered": 50,
+      "demand_gain": 877.0,
+      "weighted_coverage_after": 0.2711,
+      "via": null
+    },
+    {
+      "order": 3,
+      "kind": "coverage_greedy",
+      "candidate_id": 88,
+      "site_key": "LM1",
+      "point_score": 0.6995,
+      "confirmed_degree": 28,
+      "covered_before": 53,
+      "covered_after": 75,
+      "newly_covered": 22,
+      "demand_gain": 342.81,
+      "weighted_coverage_after": 0.3722,
+      "via": null
+    },
+    {
+      "order": 4,
+      "kind": "coverage_greedy",
+      "candidate_id": 4,
+      "site_key": "SL2",
+      "point_score": 0.8669,
+      "confirmed_degree": 19,
+      "covered_before": 75,
+      "covered_after": 90,
+      "newly_covered": 15,
+      "demand_gain": 274.69,
+      "weighted_coverage_after": 0.4533,
+      "via": null
+    },
+    {
+      "order": 5,
+      "kind": "coverage_greedy",
+      "candidate_id": 128,
+      "site_key": "Site23",
+      "point_score": 0.5902,
+      "confirmed_degree": 41,
+      "covered_before": 90,
+      "covered_after": 97,
+      "newly_covered": 7,
+      "demand_gain": 133.05,
+      "weighted_coverage_after": 0.4925,
+      "via": null
+    },
+    {
+      "order": 6,
+      "kind": "coverage_greedy",
+      "candidate_id": 123,
+      "site_key": "Site23",
+      "point_score": 0.6076,
+      "confirmed_degree": 35,
+      "covered_before": 97,
+      "covered_after": 102,
+      "newly_covered": 5,
+      "demand_gain": 91.21,
+      "weighted_coverage_after": 0.5194,
+      "via": null
+    },
+    {
+      "order": 7,
+      "kind": "coverage_greedy",
+      "candidate_id": 40,
+      "site_key": "Site06",
+      "point_score": 0.7755,
+      "confirmed_degree": 43,
+      "covered_before": 102,
+      "covered_after": 106,
+      "newly_covered": 4,
+      "demand_gain": 73.52,
+      "weighted_coverage_after": 0.5411,
+      "via": null
+    },
+    {
+      "order": 8,
+      "kind": "coverage_greedy",
+      "candidate_id": 58,
+      "site_key": "Site23",
+      "point_score": 0.742,
+      "confirmed_degree": 5,
+      "covered_before": 106,
+      "covered_after": 110,
+      "newly_covered": 4,
+      "demand_gain": 70.18,
+      "weighted_coverage_after": 0.5618,
+      "via": null
+    },
+    {
+      "order": 9,
+      "kind": "coverage_greedy",
+      "candidate_id": 68,
+      "site_key": "SL2",
+      "point_score": 0.7265,
+      "confirmed_degree": 7,
+      "covered_before": 110,
+      "covered_after": 115,
+      "newly_covered": 5,
+      "demand_gain": 68.9,
+      "weighted_coverage_after": 0.5822,
+      "via": null
+    },
+    {
+      "order": 10,
+      "kind": "coverage_greedy",
+      "candidate_id": 122,
+      "site_key": "Site42",
+      "point_score": 0.6182,
+      "confirmed_degree": 7,
+      "covered_before": 115,
+      "covered_after": 119,
+      "newly_covered": 4,
+      "demand_gain": 50.49,
+      "weighted_coverage_after": 0.597,
+      "via": null
+    },
+    {
+      "order": 11,
+      "kind": "coverage_greedy",
+      "candidate_id": 125,
+      "site_key": "Shoemaker",
+      "point_score": 0.607,
+      "confirmed_degree": 11,
+      "covered_before": 119,
+      "covered_after": 121,
+      "newly_covered": 2,
+      "demand_gain": 38.5,
+      "weighted_coverage_after": 0.6084,
+      "via": null
+    },
+    {
+      "order": 12,
+      "kind": "coverage_greedy",
+      "candidate_id": 89,
+      "site_key": "LM2",
+      "point_score": 0.6982,
+      "confirmed_degree": 22,
+      "covered_before": 121,
+      "covered_after": 123,
+      "newly_covered": 2,
+      "demand_gain": 38.3,
+      "weighted_coverage_after": 0.6197,
+      "via": null
+    },
+    {
+      "order": 13,
+      "kind": "coverage_greedy",
+      "candidate_id": 13,
+      "site_key": "Site07",
+      "point_score": 0.8357,
+      "confirmed_degree": 30,
+      "covered_before": 123,
+      "covered_after": 125,
+      "newly_covered": 2,
+      "demand_gain": 37.46,
+      "weighted_coverage_after": 0.6308,
+      "via": null
+    },
+    {
+      "order": 14,
+      "kind": "coverage_greedy",
+      "candidate_id": 35,
+      "site_key": "Site20",
+      "point_score": 0.7883,
+      "confirmed_degree": 2,
+      "covered_before": 125,
+      "covered_after": 127,
+      "newly_covered": 2,
+      "demand_gain": 36.97,
+      "weighted_coverage_after": 0.6417,
+      "via": null
+    }
+  ],
+  "backbone": [
+    {
+      "i": 4,
+      "j": 82,
+      "distance_m": 48607.8684887239,
+      "min_clearance_m": 8.893769544083625,
+      "min_fresnel_ratio": 2.026912242061975,
+      "margin_score": 0.5296458984802788,
+      "dist_score": 0.504191728456145,
+      "quality_score": 0.7872410537630684,
+      "score": 0.6018336110602889,
+      "link_margin_db": 52.84993738923333
+    },
+    {
+      "i": 4,
+      "j": 123,
+      "distance_m": 107636.99108124993,
+      "min_clearance_m": 14.289366677869111,
+      "min_fresnel_ratio": 3.5348648355322463,
+      "margin_score": 0.5476312222595637,
+      "dist_score": 0.7502797109008832,
+      "quality_score": 0.7372532292277559,
+      "score": 0.6450475220782853,
+      "link_margin_db": 45.94483795566313
+    },
+    {
+      "i": 4,
+      "j": 128,
+      "distance_m": 110710.16236410047,
+      "min_clearance_m": 19.68314500618726,
+      "min_fresnel_ratio": 5.433961476842285,
+      "margin_score": 0.5656104833539575,
+      "dist_score": 0.7609150461422516,
+      "quality_score": 0.7285589404832522,
+      "score": 0.6535559330504047,
+      "link_margin_db": 45.70031917895048
+    },
+    {
+      "i": 8,
+      "j": 35,
+      "distance_m": 9660.117942240513,
+      "min_clearance_m": 28.69324393523857,
+      "min_fresnel_ratio": 11.55906988963395,
+      "margin_score": 0.5956441464507952,
+      "dist_score": 0.22476756586513996,
+      "quality_score": 0.8207174323878846,
+      "score": 0.588990816114791,
+      "link_margin_db": 66.88442035610748
+    },
+    {
+      "i": 8,
+      "j": 89,
+      "distance_m": 89155.54241561095,
+      "min_clearance_m": 22.079081809846684,
+      "min_fresnel_ratio": 5.33935981651148,
+      "margin_score": 0.5735969393661556,
+      "dist_score": 0.6828363013096065,
+      "quality_score": 0.775675030817458,
+      "score": 0.6560682391902365,
+      "link_margin_db": 47.58110200144938
+    },
+    {
+      "i": 13,
+      "j": 34,
+      "distance_m": 36418.554966941636,
+      "min_clearance_m": 26.576501107076183,
+      "min_fresnel_ratio": 6.7837765655018725,
+      "margin_score": 0.5885883370235873,
+      "dist_score": 0.4364191336125813,
+      "quality_score": 0.8119860394198499,
+      "score": 0.6251738070602648,
+      "link_margin_db": 55.35761473968384
+    },
+    {
+      "i": 13,
+      "j": 52,
+      "distance_m": 21892.15786174579,
+      "min_clearance_m": 26.63246186473407,
+      "min_fresnel_ratio": 6.557692342952104,
+      "margin_score": 0.5887748728824469,
+      "dist_score": 0.33836599699812175,
+      "quality_score": 0.7945688999662022,
+      "score": 0.6004313058307085,
+      "link_margin_db": 59.77829751021227
+    },
+    {
+      "i": 13,
+      "j": 125,
+      "distance_m": 73221.54942369454,
+      "min_clearance_m": 24.62941493326798,
+      "min_fresnel_ratio": 8.213587040332886,
+      "margin_score": 0.58209804977756,
+      "dist_score": 0.618816500240153,
+      "quality_score": 0.7213224690261231,
+      "score": 0.6312090656446475,
+      "link_margin_db": 49.29129063987614
+    },
+    {
+      "i": 40,
+      "j": 52,
+      "distance_m": 114425.40281907773,
+      "min_clearance_m": 13.053996096830815,
+      "min_fresnel_ratio": 1.9819388953132457,
+      "margin_score": 0.5389980441510808,
+      "dist_score": 0.7735771854961602,
+      "quality_score": 0.7645017369452356,
+      "score": 0.6535649802583431,
+      "link_margin_db": 45.413619933229825
+    },
+    {
+      "i": 52,
+      "j": 88,
+      "distance_m": 16234.930144117168,
+      "min_clearance_m": 25.356924509163946,
+      "min_fresnel_ratio": 7.621169988836951,
+      "margin_score": 0.5845230816972131,
+      "dist_score": 0.29138530114038386,
+      "quality_score": 0.7264834428640611,
+      "score": 0.5684836339359016,
+      "link_margin_db": 62.37506044720996
+    },
+    {
+      "i": 58,
+      "j": 82,
+      "distance_m": 126772.55896086065,
+      "min_clearance_m": 3.2373529605101794,
+      "min_fresnel_ratio": 0.8020111633753343,
+      "margin_score": 0.2112939673788675,
+      "dist_score": 0.8142449175078761,
+      "quality_score": 0.7247840072622067,
+      "score": 0.48593116936967096,
+      "link_margin_db": 44.52356379585723
+    },
+    {
+      "i": 68,
+      "j": 96,
+      "distance_m": 26092.513590849965,
+      "min_clearance_m": 20.269733818480745,
+      "min_fresnel_ratio": 6.9314796259327665,
+      "margin_score": 0.5675657793949358,
+      "dist_score": 0.36940297365678865,
+      "quality_score": 0.7096285232390287,
+      "score": 0.5705520414005343,
+      "link_margin_db": 58.25375056574384
+    },
+    {
+      "i": 82,
+      "j": 96,
+      "distance_m": 30319.383496683186,
+      "min_clearance_m": 24.993154760915786,
+      "min_fresnel_ratio": 7.599496952876791,
+      "margin_score": 0.5833105158697193,
+      "dist_score": 0.39820124276313906,
+      "quality_score": 0.7001760829663957,
+      "score": 0.5813483313774062,
+      "link_margin_db": 56.94966160748916
+    },
+    {
+      "i": 88,
+      "j": 89,
+      "distance_m": 55122.964302176995,
+      "min_clearance_m": 26.101585778407753,
+      "min_fresnel_ratio": 8.778734939743519,
+      "margin_score": 0.5870052859280258,
+      "dist_score": 0.5369189226436321,
+      "quality_score": 0.6988571456620576,
+      "score": 0.6105435711913566,
+      "link_margin_db": 51.75741764829161
+    },
+    {
+      "i": 88,
+      "j": 123,
+      "distance_m": 111991.9733133576,
+      "min_clearance_m": 26.841340065933764,
+      "min_fresnel_ratio": 7.947966446536569,
+      "margin_score": 0.5894711335531125,
+      "dist_score": 0.7653073362240169,
+      "quality_score": 0.653558563749041,
+      "score": 0.643864603146072,
+      "link_margin_db": 45.600330991974204
+    },
+    {
+      "i": 89,
+      "j": 161,
+      "distance_m": 75689.98822221137,
+      "min_clearance_m": 37.97990632546134,
+      "min_fresnel_ratio": 16.365446898048464,
+      "margin_score": 0.6265996877515378,
+      "dist_score": 0.6291607866960808,
+      "quality_score": 0.5952704207474935,
+      "score": 0.6177131274392331,
+      "link_margin_db": 49.00330017959277
+    },
+    {
+      "i": 96,
+      "j": 122,
+      "distance_m": 107711.84531707114,
+      "min_clearance_m": 25.409581206040457,
+      "min_fresnel_ratio": 10.822739104638066,
+      "margin_score": 0.5846986040201348,
+      "dist_score": 0.7505405499167813,
+      "quality_score": 0.6555039468974702,
+      "score": 0.6391085960626648,
+      "link_margin_db": 45.9387996072017
+    }
+  ],
+  "relays": [
+    {
+      "candidate_id": 8,
+      "site_key": "Site20v2",
+      "blob_id": 1,
+      "x": 85222.5,
+      "y": 117462.5,
+      "z": 6704.78
+    },
+    {
+      "candidate_id": 52,
+      "site_key": "LM5",
+      "blob_id": 1,
+      "x": 31717.5,
+      "y": 3832.5,
+      "z": -853.13
+    },
+    {
+      "candidate_id": 82,
+      "site_key": "Site04",
+      "blob_id": 1,
+      "x": -2862.5,
+      "y": -4597.5,
+      "z": 1574.45
+    },
+    {
+      "candidate_id": 96,
+      "site_key": "Site11",
+      "blob_id": 1,
+      "x": -30582.5,
+      "y": 7687.5,
+      "z": 866.2
+    }
+  ],
+  "coverage_candidates": [
+    {
+      "x": 134837.5,
+      "y": -105537.5,
+      "z": -2846.38,
+      "covered": false
+    },
+    {
+      "x": 12517.5,
+      "y": 47132.5,
+      "z": -347.74,
+      "covered": true
+    },
+    {
+      "x": 81247.5,
+      "y": 122707.5,
+      "z": 6048.65,
+      "covered": false
+    },
+    {
+      "x": 156697.5,
+      "y": 63447.5,
+      "z": 810.28,
+      "covered": true
+    },
+    {
+      "x": -46177.5,
+      "y": 17467.5,
+      "z": 1478.39,
+      "covered": true
+    },
+    {
+      "x": 73572.5,
+      "y": 117092.5,
+      "z": 6385.14,
+      "covered": true
+    },
+    {
+      "x": 62907.5,
+      "y": 1007.5,
+      "z": -87.05,
+      "covered": true
+    },
+    {
+      "x": 78187.5,
+      "y": 39372.5,
+      "z": 454.24,
+      "covered": false
+    },
+    {
+      "x": 85222.5,
+      "y": 117462.5,
+      "z": 6704.78,
+      "covered": true
+    },
+    {
+      "x": 137087.5,
+      "y": -100622.5,
+      "z": -2894.04,
+      "covered": false
+    },
+    {
+      "x": 37372.5,
+      "y": 12062.5,
+      "z": -550.53,
+      "covered": true
+    },
+    {
+      "x": 18542.5,
+      "y": 28427.5,
+      "z": -497.15,
+      "covered": true
+    },
+    {
+      "x": 63247.5,
+      "y": 15987.5,
+      "z": -385.97,
+      "covered": true
+    },
+    {
+      "x": 29637.5,
+      "y": -17962.5,
+      "z": 1445.89,
+      "covered": true
+    },
+    {
+      "x": -38667.5,
+      "y": 24897.5,
+      "z": 370.02,
+      "covered": true
+    },
+    {
+      "x": 77932.5,
+      "y": 33842.5,
+      "z": 386.76,
+      "covered": true
+    },
+    {
+      "x": 187372.5,
+      "y": 9117.5,
+      "z": -3607.3,
+      "covered": false
+    },
+    {
+      "x": 7567.5,
+      "y": 123447.5,
+      "z": 4801.06,
+      "covered": true
+    },
+    {
+      "x": 77357.5,
+      "y": 46147.5,
+      "z": 191.44,
+      "covered": false
+    },
+    {
+      "x": 28772.5,
+      "y": 148372.5,
+      "z": -2172.01,
+      "covered": false
+    },
+    {
+      "x": 164302.5,
+      "y": 97892.5,
+      "z": 1119.0,
+      "covered": false
+    },
+    {
+      "x": 56387.5,
+      "y": 16837.5,
+      "z": -415.81,
+      "covered": true
+    },
+    {
+      "x": 38392.5,
+      "y": 4682.5,
+      "z": -565.22,
+      "covered": true
+    },
+    {
+      "x": -113277.5,
+      "y": -53232.5,
+      "z": 2289.28,
+      "covered": false
+    },
+    {
+      "x": 128992.5,
+      "y": -109307.5,
+      "z": -3068.33,
+      "covered": false
+    },
+    {
+      "x": 12712.5,
+      "y": 18077.5,
+      "z": -935.71,
+      "covered": true
+    },
+    {
+      "x": 181117.5,
+      "y": 8442.5,
+      "z": -3619.34,
+      "covered": false
+    },
+    {
+      "x": 29007.5,
+      "y": 152637.5,
+      "z": -2195.48,
+      "covered": false
+    },
+    {
+      "x": 3402.5,
+      "y": 122887.5,
+      "z": 5016.18,
+      "covered": true
+    },
+    {
+      "x": 141452.5,
+      "y": -107907.5,
+      "z": -2012.75,
+      "covered": false
+    },
+    {
+      "x": -39077.5,
+      "y": 84532.5,
+      "z": 1722.3,
+      "covered": true
+    },
+    {
+      "x": 16137.5,
+      "y": 60992.5,
+      "z": -873.88,
+      "covered": true
+    },
+    {
+      "x": 190572.5,
+      "y": 3027.5,
+      "z": -3622.12,
+      "covered": false
+    },
+    {
+      "x": 4237.5,
+      "y": 44057.5,
+      "z": 6.51,
+      "covered": true
+    },
+    {
+      "x": -6442.5,
+      "y": -12997.5,
+      "z": 1538.74,
+      "covered": true
+    },
+    {
+      "x": 76377.5,
+      "y": 121387.5,
+      "z": 6281.54,
+      "covered": true
+    },
+    {
+      "x": -86147.5,
+      "y": 33242.5,
+      "z": -2200.04,
+      "covered": true
+    },
+    {
+      "x": -28942.5,
+      "y": 90337.5,
+      "z": 1497.21,
+      "covered": true
+    },
+    {
+      "x": -121292.5,
+      "y": -56552.5,
+      "z": 2516.38,
+      "covered": false
+    },
+    {
+      "x": 9112.5,
+      "y": 22782.5,
+      "z": -542.07,
+      "covered": true
+    },
+    {
+      "x": 82312.5,
+      "y": 106542.5,
+      "z": 6040.92,
+      "covered": true
+    },
+    {
+      "x": 7002.5,
+      "y": 51012.5,
+      "z": -303.36,
+      "covered": true
+    },
+    {
+      "x": 26657.5,
+      "y": -22137.5,
+      "z": 1373.05,
+      "covered": true
+    },
+    {
+      "x": -92367.5,
+      "y": 35202.5,
+      "z": -2027.74,
+      "covered": true
+    },
+    {
+      "x": 15662.5,
+      "y": 31652.5,
+      "z": -398.54,
+      "covered": true
+    },
+    {
+      "x": 164242.5,
+      "y": 102617.5,
+      "z": 1015.42,
+      "covered": false
+    },
+    {
+      "x": 18932.5,
+      "y": 16387.5,
+      "z": -1018.27,
+      "covered": true
+    },
+    {
+      "x": 58497.5,
+      "y": 4157.5,
+      "z": -415.91,
+      "covered": true
+    },
+    {
+      "x": 163122.5,
+      "y": 67927.5,
+      "z": -158.64,
+      "covered": false
+    },
+    {
+      "x": 23827.5,
+      "y": 147372.5,
+      "z": -2210.62,
+      "covered": false
+    },
+    {
+      "x": 139297.5,
+      "y": -93522.5,
+      "z": -3146.55,
+      "covered": false
+    },
+    {
+      "x": -21517.5,
+      "y": -7772.5,
+      "z": 1423.6,
+      "covered": true
+    },
+    {
+      "x": 31717.5,
+      "y": 3832.5,
+      "z": -853.13,
+      "covered": true
+    },
+    {
+      "x": 11652.5,
+      "y": 53942.5,
+      "z": -391.13,
+      "covered": true
+    },
+    {
+      "x": 7327.5,
+      "y": 11282.5,
+      "z": -194.44,
+      "covered": true
+    },
+    {
+      "x": -37547.5,
+      "y": 90442.5,
+      "z": 1625.55,
+      "covered": true
+    },
+    {
+      "x": 85482.5,
+      "y": 127782.5,
+      "z": 6221.54,
+      "covered": true
+    },
+    {
+      "x": -29062.5,
+      "y": 100347.5,
+      "z": 792.89,
+      "covered": true
+    },
+    {
+      "x": -4292.5,
+      "y": 122217.5,
+      "z": 4958.48,
+      "covered": true
+    },
+    {
+      "x": -44762.5,
+      "y": 100787.5,
+      "z": 2624.65,
+      "covered": true
+    },
+    {
+      "x": 30647.5,
+      "y": 158652.5,
+      "z": -1957.94,
+      "covered": false
+    },
+    {
+      "x": 81237.5,
+      "y": 43417.5,
+      "z": 234.72,
+      "covered": true
+    },
+    {
+      "x": -39132.5,
+      "y": 100502.5,
+      "z": 2252.8,
+      "covered": true
+    },
+    {
+      "x": 15512.5,
+      "y": 159227.5,
+      "z": -2202.29,
+      "covered": true
+    },
+    {
+      "x": 69397.5,
+      "y": 47852.5,
+      "z": 121.94,
+      "covered": true
+    },
+    {
+      "x": -34722.5,
+      "y": 17012.5,
+      "z": 1162.7,
+      "covered": true
+    },
+    {
+      "x": 83497.5,
+      "y": 111397.5,
+      "z": 6010.94,
+      "covered": true
+    },
+    {
+      "x": -38722.5,
+      "y": 29857.5,
+      "z": -220.43,
+      "covered": true
+    },
+    {
+      "x": -55917.5,
+      "y": 13947.5,
+      "z": 356.48,
+      "covered": true
+    },
+    {
+      "x": -14037.5,
+      "y": -8747.5,
+      "z": 1049.42,
+      "covered": true
+    },
+    {
+      "x": 132257.5,
+      "y": -100007.5,
+      "z": -3116.47,
+      "covered": false
+    },
+    {
+      "x": -87797.5,
+      "y": 27562.5,
+      "z": -2223.06,
+      "covered": true
+    },
+    {
+      "x": 193637.5,
+      "y": -8407.5,
+      "z": -3505.99,
+      "covered": false
+    },
+    {
+      "x": 70137.5,
+      "y": 41887.5,
+      "z": 317.6,
+      "covered": true
+    },
+    {
+      "x": -81887.5,
+      "y": 38792.5,
+      "z": -2175.23,
+      "covered": true
+    },
+    {
+      "x": -20637.5,
+      "y": -3217.5,
+      "z": 492.97,
+      "covered": true
+    },
+    {
+      "x": -46497.5,
+      "y": 22422.5,
+      "z": 277.83,
+      "covered": true
+    },
+    {
+      "x": 154202.5,
+      "y": 96872.5,
+      "z": 1052.68,
+      "covered": false
+    },
+    {
+      "x": 155652.5,
+      "y": 55667.5,
+      "z": 237.05,
+      "covered": false
+    },
+    {
+      "x": 72137.5,
+      "y": 121777.5,
+      "z": 5968.01,
+      "covered": false
+    },
+    {
+      "x": 78877.5,
+      "y": 117922.5,
+      "z": 5543.76,
+      "covered": false
+    },
+    {
+      "x": 21752.5,
+      "y": 164847.5,
+      "z": -2255.33,
+      "covered": true
+    },
+    {
+      "x": -2862.5,
+      "y": -4597.5,
+      "z": 1574.45,
+      "covered": true
+    },
+    {
+      "x": 21077.5,
+      "y": 64127.5,
+      "z": -1110.49,
+      "covered": true
+    },
+    {
+      "x": 21567.5,
+      "y": -1282.5,
+      "z": 111.34,
+      "covered": true
+    },
+    {
+      "x": -82107.5,
+      "y": 27832.5,
+      "z": -2181.64,
+      "covered": true
+    },
+    {
+      "x": 9027.5,
+      "y": 29282.5,
+      "z": -1053.2,
+      "covered": false
+    },
+    {
+      "x": 153807.5,
+      "y": 86897.5,
+      "z": 1189.88,
+      "covered": true
+    },
+    {
+      "x": 15837.5,
+      "y": 452.5,
+      "z": 856.88,
+      "covered": true
+    },
+    {
+      "x": 21177.5,
+      "y": 55322.5,
+      "z": -891.41,
+      "covered": true
+    },
+    {
+      "x": 56382.5,
+      "y": -4312.5,
+      "z": -237.97,
+      "covered": true
+    },
+    {
+      "x": 129127.5,
+      "y": -103737.5,
+      "z": -3202.7,
+      "covered": false
+    },
+    {
+      "x": 124857.5,
+      "y": -92832.5,
+      "z": -3224.37,
+      "covered": false
+    },
+    {
+      "x": 177077.5,
+      "y": -492.5,
+      "z": -3639.59,
+      "covered": false
+    },
+    {
+      "x": 68857.5,
+      "y": 33417.5,
+      "z": -150.73,
+      "covered": true
+    },
+    {
+      "x": -81182.5,
+      "y": 20062.5,
+      "z": -2234.68,
+      "covered": false
+    },
+    {
+      "x": -30582.5,
+      "y": 7687.5,
+      "z": 866.2,
+      "covered": true
+    },
+    {
+      "x": 17657.5,
+      "y": 153752.5,
+      "z": -2239.45,
+      "covered": false
+    },
+    {
+      "x": -25697.5,
+      "y": -1407.5,
+      "z": 621.79,
+      "covered": true
+    },
+    {
+      "x": 58397.5,
+      "y": -9377.5,
+      "z": -415.55,
+      "covered": false
+    },
+    {
+      "x": 24737.5,
+      "y": -12362.5,
+      "z": 525.31,
+      "covered": true
+    },
+    {
+      "x": 70437.5,
+      "y": 127797.5,
+      "z": 5337.26,
+      "covered": false
+    },
+    {
+      "x": -9292.5,
+      "y": -6177.5,
+      "z": 852.13,
+      "covered": true
+    },
+    {
+      "x": -16822.5,
+      "y": -12217.5,
+      "z": 1248.05,
+      "covered": true
+    },
+    {
+      "x": 62377.5,
+      "y": 121227.5,
+      "z": 5454.72,
+      "covered": true
+    },
+    {
+      "x": 11957.5,
+      "y": 12427.5,
+      "z": -716.69,
+      "covered": true
+    },
+    {
+      "x": -3857.5,
+      "y": -8527.5,
+      "z": 1472.81,
+      "covered": true
+    },
+    {
+      "x": 67202.5,
+      "y": 20742.5,
+      "z": -522.52,
+      "covered": false
+    },
+    {
+      "x": -91037.5,
+      "y": 21072.5,
+      "z": -2217.32,
+      "covered": true
+    },
+    {
+      "x": 2007.5,
+      "y": 10817.5,
+      "z": -215.97,
+      "covered": true
+    },
+    {
+      "x": 182622.5,
+      "y": -7672.5,
+      "z": -3663.35,
+      "covered": false
+    },
+    {
+      "x": 19482.5,
+      "y": 8497.5,
+      "z": -867.52,
+      "covered": true
+    },
+    {
+      "x": 171472.5,
+      "y": 61872.5,
+      "z": 489.82,
+      "covered": true
+    },
+    {
+      "x": 54197.5,
+      "y": 502.5,
+      "z": -704.3,
+      "covered": false
+    },
+    {
+      "x": 183142.5,
+      "y": 2517.5,
+      "z": -3637.19,
+      "covered": false
+    },
+    {
+      "x": 180407.5,
+      "y": -3927.5,
+      "z": -3643.48,
+      "covered": false
+    },
+    {
+      "x": -9672.5,
+      "y": 113517.5,
+      "z": 2017.71,
+      "covered": false
+    },
+    {
+      "x": -38262.5,
+      "y": -13337.5,
+      "z": 66.26,
+      "covered": true
+    },
+    {
+      "x": 7472.5,
+      "y": 63502.5,
+      "z": -2918.14,
+      "covered": false
+    },
+    {
+      "x": 70587.5,
+      "y": -6497.5,
+      "z": 258.89,
+      "covered": true
+    },
+    {
+      "x": 19087.5,
+      "y": 49617.5,
+      "z": -1096.67,
+      "covered": true
+    },
+    {
+      "x": 31252.5,
+      "y": -24952.5,
+      "z": 975.15,
+      "covered": false
+    },
+    {
+      "x": -114567.5,
+      "y": -59852.5,
+      "z": 2479.5,
+      "covered": true
+    },
+    {
+      "x": 5402.5,
+      "y": 111997.5,
+      "z": 2943.86,
+      "covered": true
+    },
+    {
+      "x": -116967.5,
+      "y": -56442.5,
+      "z": 2437.26,
+      "covered": false
+    },
+    {
+      "x": 85582.5,
+      "y": 29312.5,
+      "z": 133.0,
+      "covered": true
+    },
+    {
+      "x": -42397.5,
+      "y": 18957.5,
+      "z": 1188.34,
+      "covered": true
+    },
+    {
+      "x": 24487.5,
+      "y": 155222.5,
+      "z": -2241.69,
+      "covered": false
+    },
+    {
+      "x": -9392.5,
+      "y": 121952.5,
+      "z": 4556.56,
+      "covered": true
+    },
+    {
+      "x": -43562.5,
+      "y": 91917.5,
+      "z": 958.47,
+      "covered": false
+    },
+    {
+      "x": 171357.5,
+      "y": 51992.5,
+      "z": -1660.47,
+      "covered": false
+    },
+    {
+      "x": 9297.5,
+      "y": 3247.5,
+      "z": 1029.53,
+      "covered": false
+    },
+    {
+      "x": 78767.5,
+      "y": 112832.5,
+      "z": 5634.97,
+      "covered": false
+    },
+    {
+      "x": 157622.5,
+      "y": 69877.5,
+      "z": -293.78,
+      "covered": false
+    },
+    {
+      "x": 68932.5,
+      "y": -1637.5,
+      "z": -303.06,
+      "covered": true
+    },
+    {
+      "x": 26907.5,
+      "y": 16347.5,
+      "z": -1042.74,
+      "covered": true
+    },
+    {
+      "x": -42687.5,
+      "y": 13727.5,
+      "z": 527.9,
+      "covered": false
+    },
+    {
+      "x": -8717.5,
+      "y": -1002.5,
+      "z": 195.42,
+      "covered": true
+    },
+    {
+      "x": 45432.5,
+      "y": 15832.5,
+      "z": -1561.63,
+      "covered": true
+    },
+    {
+      "x": -33287.5,
+      "y": 21942.5,
+      "z": 212.0,
+      "covered": true
+    },
+    {
+      "x": -30492.5,
+      "y": 18517.5,
+      "z": 273.47,
+      "covered": true
+    },
+    {
+      "x": -27567.5,
+      "y": 83927.5,
+      "z": 182.27,
+      "covered": true
+    },
+    {
+      "x": 165422.5,
+      "y": 88177.5,
+      "z": -1059.13,
+      "covered": false
+    },
+    {
+      "x": 7332.5,
+      "y": 128667.5,
+      "z": 4004.07,
+      "covered": false
+    },
+    {
+      "x": 53907.5,
+      "y": 29852.5,
+      "z": -3321.18,
+      "covered": true
+    },
+    {
+      "x": 17607.5,
+      "y": 149132.5,
+      "z": -2248.38,
+      "covered": false
+    },
+    {
+      "x": -32677.5,
+      "y": -9142.5,
+      "z": 690.09,
+      "covered": true
+    },
+    {
+      "x": 34462.5,
+      "y": -27667.5,
+      "z": 218.73,
+      "covered": false
+    },
+    {
+      "x": 63967.5,
+      "y": 9372.5,
+      "z": -477.4,
+      "covered": true
+    },
+    {
+      "x": 157982.5,
+      "y": 92552.5,
+      "z": 885.8,
+      "covered": false
+    },
+    {
+      "x": 66612.5,
+      "y": 39197.5,
+      "z": -225.99,
+      "covered": true
+    },
+    {
+      "x": 64177.5,
+      "y": 27447.5,
+      "z": -1035.52,
+      "covered": true
+    },
+    {
+      "x": 149422.5,
+      "y": 88717.5,
+      "z": 781.66,
+      "covered": false
+    },
+    {
+      "x": -5652.5,
+      "y": -17762.5,
+      "z": 1052.76,
+      "covered": false
+    },
+    {
+      "x": 161417.5,
+      "y": 63572.5,
+      "z": 375.3,
+      "covered": true
+    },
+    {
+      "x": 126892.5,
+      "y": -98842.5,
+      "z": -3195.51,
+      "covered": false
+    },
+    {
+      "x": -24562.5,
+      "y": 78542.5,
+      "z": -735.32,
+      "covered": true
+    },
+    {
+      "x": 85727.5,
+      "y": 42327.5,
+      "z": 306.14,
+      "covered": false
+    },
+    {
+      "x": 65412.5,
+      "y": 124447.5,
+      "z": 5402.95,
+      "covered": false
+    },
+    {
+      "x": 6182.5,
+      "y": -4787.5,
+      "z": -2752.62,
+      "covered": false
+    },
+    {
+      "x": -30572.5,
+      "y": 13542.5,
+      "z": 637.03,
+      "covered": true
+    },
+    {
+      "x": 78437.5,
+      "y": 104912.5,
+      "z": 4949.72,
+      "covered": true
+    },
+    {
+      "x": 84252.5,
+      "y": 46897.5,
+      "z": -781.87,
+      "covered": false
+    },
+    {
+      "x": -108647.5,
+      "y": -60187.5,
+      "z": 931.76,
+      "covered": true
+    },
+    {
+      "x": -38802.5,
+      "y": 7857.5,
+      "z": -125.38,
+      "covered": false
+    },
+    {
+      "x": 23892.5,
+      "y": 37957.5,
+      "z": -2672.16,
+      "covered": true
+    },
+    {
+      "x": 60767.5,
+      "y": 107357.5,
+      "z": 1832.11,
+      "covered": true
+    },
+    {
+      "x": 24187.5,
+      "y": 23212.5,
+      "z": -1165.18,
+      "covered": true
+    },
+    {
+      "x": 173377.5,
+      "y": 57017.5,
+      "z": -501.37,
+      "covered": false
+    },
+    {
+      "x": 49992.5,
+      "y": 8302.5,
+      "z": -1755.74,
+      "covered": false
+    },
+    {
+      "x": 36607.5,
+      "y": -22167.5,
+      "z": 162.37,
+      "covered": true
+    },
+    {
+      "x": -5387.5,
+      "y": 114967.5,
+      "z": 2697.38,
+      "covered": true
+    },
+    {
+      "x": 2222.5,
+      "y": 47827.5,
+      "z": -588.89,
+      "covered": false
+    },
+    {
+      "x": 55867.5,
+      "y": 20927.5,
+      "z": -1195.17,
+      "covered": true
+    },
+    {
+      "x": -113277.5,
+      "y": -46192.5,
+      "z": 1424.05,
+      "covered": true
+    },
+    {
+      "x": 147782.5,
+      "y": 97757.5,
+      "z": 372.28,
+      "covered": false
+    },
+    {
+      "x": 50917.5,
+      "y": 18532.5,
+      "z": -1235.87,
+      "covered": true
+    },
+    {
+      "x": 12727.5,
+      "y": 63842.5,
+      "z": -1547.64,
+      "covered": false
+    },
+    {
+      "x": -24157.5,
+      "y": 93777.5,
+      "z": 866.44,
+      "covered": true
+    },
+    {
+      "x": 166572.5,
+      "y": 54077.5,
+      "z": -1373.73,
+      "covered": false
+    },
+    {
+      "x": -42387.5,
+      "y": 32907.5,
+      "z": -1325.66,
+      "covered": false
+    },
+    {
+      "x": 74877.5,
+      "y": 111557.5,
+      "z": 5058.93,
+      "covered": true
+    },
+    {
+      "x": 68007.5,
+      "y": 113232.5,
+      "z": 4342.66,
+      "covered": true
+    },
+    {
+      "x": -29727.5,
+      "y": -11922.5,
+      "z": -22.62,
+      "covered": true
+    },
+    {
+      "x": -38527.5,
+      "y": -4482.5,
+      "z": -1061.18,
+      "covered": true
+    },
+    {
+      "x": 39657.5,
+      "y": 18367.5,
+      "z": -2200.52,
+      "covered": true
+    },
+    {
+      "x": 57807.5,
+      "y": 28137.5,
+      "z": -2223.67,
+      "covered": true
+    },
+    {
+      "x": -33147.5,
+      "y": -4722.5,
+      "z": 453.5,
+      "covered": true
+    },
+    {
+      "x": -106727.5,
+      "y": -49217.5,
+      "z": 334.01,
+      "covered": true
+    },
+    {
+      "x": -43847.5,
+      "y": 7257.5,
+      "z": -675.98,
+      "covered": true
+    },
+    {
+      "x": 164322.5,
+      "y": 57992.5,
+      "z": -199.45,
+      "covered": false
+    },
+    {
+      "x": 60482.5,
+      "y": 47602.5,
+      "z": -1247.99,
+      "covered": true
+    },
+    {
+      "x": 25742.5,
+      "y": 159112.5,
+      "z": -2346.56,
+      "covered": false
+    },
+    {
+      "x": 93947.5,
+      "y": 100182.5,
+      "z": 890.15,
+      "covered": false
+    },
+    {
+      "x": 16687.5,
+      "y": 40952.5,
+      "z": -601.83,
+      "covered": true
+    },
+    {
+      "x": -5517.5,
+      "y": 131452.5,
+      "z": 1613.31,
+      "covered": false
+    },
+    {
+      "x": -42762.5,
+      "y": 28222.5,
+      "z": -324.25,
+      "covered": true
+    },
+    {
+      "x": -14707.5,
+      "y": -15677.5,
+      "z": 1217.58,
+      "covered": true
+    },
+    {
+      "x": 93092.5,
+      "y": 106192.5,
+      "z": 2464.98,
+      "covered": false
+    },
+    {
+      "x": -120917.5,
+      "y": -46362.5,
+      "z": 752.57,
+      "covered": false
+    },
+    {
+      "x": 3372.5,
+      "y": 55182.5,
+      "z": -1923.76,
+      "covered": false
+    },
+    {
+      "x": 71282.5,
+      "y": 5207.5,
+      "z": -1793.68,
+      "covered": false
+    },
+    {
+      "x": -1137.5,
+      "y": 131897.5,
+      "z": 945.72,
+      "covered": false
+    },
+    {
+      "x": 28977.5,
+      "y": 22672.5,
+      "z": -2504.33,
+      "covered": true
+    },
+    {
+      "x": 65002.5,
+      "y": 35227.5,
+      "z": -757.37,
+      "covered": true
+    },
+    {
+      "x": 22792.5,
+      "y": 44192.5,
+      "z": -2400.66,
+      "covered": true
+    }
+  ]
+}

@@ -1,0 +1,830 @@
+{
+  "generated_utc": "2026-12-14T15:09:39+00:00",
+  "config": {
+    "seed": 42,
+    "stations": 8,
+    "freq_ghz": 8.4,
+    "mast_m": 10.0,
+    "slope_threshold_deg": 20.0,
+    "areas_index_path": "data/derived/areas_index.json",
+    "site_dir": null,
+    "master_dem": null,
+    "top_blobs_per_site": 6,
+    "samples_per_blob": 30,
+    "min_spacing_km": 3.0,
+    "max_candidates": 600,
+    "max_range_km": 200.0,
+    "step_coarse_m": 250.0,
+    "step_fine_m": 25.0,
+    "tier2_cap": 4000,
+    "w_slope": 0.35,
+    "w_uncert": 0.15,
+    "w_elev": 0.3,
+    "w_blob": 0.2,
+    "w_margin": 0.5,
+    "w_dist": 0.2,
+    "w_quality": 0.3,
+    "fresnel_frac": 0.6
+  },
+  "weights": {
+    "point": {
+      "slope": 0.35,
+      "uncert": 0.15,
+      "elev": 0.3,
+      "blob": 0.2
+    },
+    "edge": {
+      "margin": 0.5,
+      "dist": 0.2,
+      "quality": 0.3
+    }
+  },
+  "totals": {
+    "candidates_sampled": 4590,
+    "candidates_thinned": 419,
+    "pairs_in_range": 77900,
+    "tier1_clear": 5301,
+    "tier2_checked": 4000,
+    "tier2_confirmed": 3971,
+    "tier2_rejected": 29,
+    "backbone_links": 7,
+    "total_backbone_km": 655.66
+  },
+  "coverage": {
+    "covered_candidates": 210,
+    "candidate_count": 419,
+    "coverage_fraction": 0.5012,
+    "stations": 8,
+    "segments": 1,
+    "component_sizes": [
+      343,
+      13,
+      2,
+      2
+    ],
+    "sites_represented": [
+      "LM7",
+      "LM8",
+      "NPA",
+      "SL2",
+      "SL3",
+      "Site20",
+      "Site42"
+    ],
+    "sites_covered": [
+      "Haworth",
+      "LM1",
+      "LM2",
+      "LM3",
+      "LM4",
+      "LM5",
+      "LM6",
+      "LM7",
+      "LM8",
+      "NPA",
+      "SL2",
+      "SL3",
+      "Shoemaker",
+      "Site01",
+      "Site04",
+      "Site06",
+      "Site07",
+      "Site11",
+      "Site20",
+      "Site20v2",
+      "Site23",
+      "Site42"
+    ]
+  },
+  "stations": [
+    {
+      "rank": 1,
+      "candidate_id": 5,
+      "site_id": 11,
+      "site_key": "LM8",
+      "blob_id": 1,
+      "blob_area_km2": 356.0001,
+      "x": 74602.5,
+      "y": 41847.5,
+      "z": 685.3,
+      "lon": 60.71021,
+      "lat": -87.17971,
+      "slope_deg": 2.94,
+      "toterr_m": 0.386,
+      "point_score": 0.9028,
+      "score_parts": {
+        "slope": 0.8532,
+        "uncert": 0.7217,
+        "elev": 0.9988,
+        "blob": 0.9813
+      },
+      "selection": {
+        "order": 1,
+        "kind": "segment_start",
+        "segment": 1,
+        "candidate_id": 5,
+        "site_key": "LM8",
+        "hub_score": 1.8483,
+        "point_score": 0.9028,
+        "confirmed_degree": 65,
+        "covered_before": 0,
+        "covered_after": 66,
+        "newly_covered": 66,
+        "via": null
+      },
+      "confirmed_degree": 65,
+      "backbone_links": [
+        {
+          "to_station_candidate": 60,
+          "to_site": "SL3",
+          "distance_km": 112.84,
+          "min_clearance_m": 9.8,
+          "min_fresnel_ratio": 5.194,
+          "edge_score": 0.6725
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "candidate_id": 60,
+      "site_id": 17,
+      "site_key": "SL3",
+      "blob_id": 1,
+      "blob_area_km2": 304.792725,
+      "x": -28687.5,
+      "y": -3637.5,
+      "z": 1383.87,
+      "lon": -97.22639,
+      "lat": -89.04639,
+      "slope_deg": 8.08,
+      "toterr_m": 0.283,
+      "point_score": 0.803,
+      "score_parts": {
+        "slope": 0.5959,
+        "uncert": 0.7794,
+        "elev": 0.9547,
+        "blob": 0.9554
+      },
+      "selection": {
+        "order": 2,
+        "kind": "frontier_link",
+        "segment": 1,
+        "candidate_id": 60,
+        "site_key": "SL3",
+        "point_score": 0.803,
+        "confirmed_degree": 45,
+        "covered_before": 66,
+        "covered_after": 98,
+        "newly_covered": 32,
+        "via": {
+          "from_candidate_id": 5,
+          "from_site_key": "LM8",
+          "edge_score": 0.6725,
+          "adjusted_score": 0.5559,
+          "novelty_fraction": 0.7111,
+          "distance_km": 112.84,
+          "min_clearance_m": 9.8,
+          "min_fresnel_ratio": 5.194
+        }
+      },
+      "confirmed_degree": 45,
+      "backbone_links": [
+        {
+          "to_station_candidate": 5,
+          "to_site": "LM8",
+          "distance_km": 112.84,
+          "min_clearance_m": 9.8,
+          "min_fresnel_ratio": 5.194,
+          "edge_score": 0.6725
+        },
+        {
+          "to_station_candidate": 200,
+          "to_site": "SL3",
+          "distance_km": 6.72,
+          "min_clearance_m": 9.7,
+          "min_fresnel_ratio": 7.918,
+          "edge_score": 0.5223
+        },
+        {
+          "to_station_candidate": 233,
+          "to_site": "Site20",
+          "distance_km": 156.49,
+          "min_clearance_m": 11.0,
+          "min_fresnel_ratio": 9.753,
+          "edge_score": 0.6594
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "candidate_id": 200,
+      "site_id": 17,
+      "site_key": "SL3",
+      "blob_id": 1,
+      "blob_area_km2": 304.792725,
+      "x": -24527.5,
+      "y": -8917.5,
+      "z": 1115.35,
+      "lon": -109.97982,
+      "lat": -89.13935,
+      "slope_deg": 13.3,
+      "toterr_m": 0.662,
+      "point_score": 0.6601,
+      "score_parts": {
+        "slope": 0.3351,
+        "uncert": 0.6016,
+        "elev": 0.8716,
+        "blob": 0.9554
+      },
+      "selection": {
+        "order": 3,
+        "kind": "frontier_link",
+        "segment": 1,
+        "candidate_id": 200,
+        "site_key": "SL3",
+        "point_score": 0.6601,
+        "confirmed_degree": 9,
+        "covered_before": 98,
+        "covered_after": 106,
+        "newly_covered": 8,
+        "via": {
+          "from_candidate_id": 60,
+          "from_site_key": "SL3",
+          "edge_score": 0.5223,
+          "adjusted_score": 0.4874,
+          "novelty_fraction": 0.8889,
+          "distance_km": 6.72,
+          "min_clearance_m": 9.7,
+          "min_fresnel_ratio": 7.918
+        }
+      },
+      "confirmed_degree": 9,
+      "backbone_links": [
+        {
+          "to_station_candidate": 60,
+          "to_site": "SL3",
+          "distance_km": 6.72,
+          "min_clearance_m": 9.7,
+          "min_fresnel_ratio": 7.918,
+          "edge_score": 0.5223
+        },
+        {
+          "to_station_candidate": 227,
+          "to_site": "Site42",
+          "distance_km": 105.19,
+          "min_clearance_m": 13.3,
+          "min_fresnel_ratio": 13.728,
+          "edge_score": 0.6116
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "candidate_id": 227,
+      "site_id": 27,
+      "site_key": "Site42",
+      "blob_id": 1,
+      "blob_area_km2": 318.3931,
+      "x": -113957.5,
+      "y": -64407.5,
+      "z": 1884.77,
+      "lon": -119.47465,
+      "lat": -85.68526,
+      "slope_deg": 11.28,
+      "toterr_m": 0.2,
+      "point_score": 0.6356,
+      "score_parts": {
+        "slope": 0.4359,
+        "uncert": 0.8336,
+        "elev": 0.5515,
+        "blob": 0.9627
+      },
+      "selection": {
+        "order": 4,
+        "kind": "frontier_link",
+        "segment": 1,
+        "candidate_id": 227,
+        "site_key": "Site42",
+        "point_score": 0.6356,
+        "confirmed_degree": 18,
+        "covered_before": 106,
+        "covered_after": 123,
+        "newly_covered": 17,
+        "via": {
+          "from_candidate_id": 200,
+          "from_site_key": "SL3",
+          "edge_score": 0.6116,
+          "adjusted_score": 0.5912,
+          "novelty_fraction": 0.9444,
+          "distance_km": 105.19,
+          "min_clearance_m": 13.3,
+          "min_fresnel_ratio": 13.728
+        }
+      },
+      "confirmed_degree": 18,
+      "backbone_links": [
+        {
+          "to_station_candidate": 200,
+          "to_site": "SL3",
+          "distance_km": 105.19,
+          "min_clearance_m": 13.3,
+          "min_fresnel_ratio": 13.728,
+          "edge_score": 0.6116
+        },
+        {
+          "to_station_candidate": 145,
+          "to_site": "SL2",
+          "distance_km": 102.78,
+          "min_clearance_m": 11.9,
+          "min_fresnel_ratio": 10.844,
+          "edge_score": 0.6153
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "candidate_id": 145,
+      "site_id": 16,
+      "site_key": "SL2",
+      "blob_id": 1,
+      "blob_area_km2": 347.372975,
+      "x": -50742.5,
+      "y": 16727.5,
+      "z": 664.74,
+      "lon": -71.75496,
+      "lat": -88.23818,
+      "slope_deg": 10.37,
+      "toterr_m": 0.403,
+      "point_score": 0.7113,
+      "score_parts": {
+        "slope": 0.4815,
+        "uncert": 0.7129,
+        "elev": 0.8013,
+        "blob": 0.9772
+      },
+      "selection": {
+        "order": 5,
+        "kind": "frontier_link",
+        "segment": 1,
+        "candidate_id": 145,
+        "site_key": "SL2",
+        "point_score": 0.7113,
+        "confirmed_degree": 13,
+        "covered_before": 123,
+        "covered_after": 131,
+        "newly_covered": 8,
+        "via": {
+          "from_candidate_id": 227,
+          "from_site_key": "Site42",
+          "edge_score": 0.6153,
+          "adjusted_score": 0.4733,
+          "novelty_fraction": 0.6154,
+          "distance_km": 102.78,
+          "min_clearance_m": 11.9,
+          "min_fresnel_ratio": 10.844
+        }
+      },
+      "confirmed_degree": 13,
+      "backbone_links": [
+        {
+          "to_station_candidate": 227,
+          "to_site": "Site42",
+          "distance_km": 102.78,
+          "min_clearance_m": 11.9,
+          "min_fresnel_ratio": 10.844,
+          "edge_score": 0.6153
+        },
+        {
+          "to_station_candidate": 12,
+          "to_site": "NPA",
+          "distance_km": 46.32,
+          "min_clearance_m": 10.9,
+          "min_fresnel_ratio": 5.303,
+          "edge_score": 0.6035
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "candidate_id": 12,
+      "site_id": 12,
+      "site_key": "NPA",
+      "blob_id": 1,
+      "blob_area_km2": 391.44955,
+      "x": -91302.5,
+      "y": 39147.5,
+      "z": -1426.72,
+      "lon": -66.79194,
+      "lat": -86.72483,
+      "slope_deg": 3.28,
+      "toterr_m": 0.62,
+      "point_score": 0.8826,
+      "score_parts": {
+        "slope": 0.836,
+        "uncert": 0.6172,
+        "elev": 0.9933,
+        "blob": 0.9972
+      },
+      "selection": {
+        "order": 6,
+        "kind": "frontier_link",
+        "segment": 1,
+        "candidate_id": 12,
+        "site_key": "NPA",
+        "point_score": 0.8826,
+        "confirmed_degree": 22,
+        "covered_before": 131,
+        "covered_after": 148,
+        "newly_covered": 17,
+        "via": {
+          "from_candidate_id": 145,
+          "from_site_key": "SL2",
+          "edge_score": 0.6035,
+          "adjusted_score": 0.5212,
+          "novelty_fraction": 0.7727,
+          "distance_km": 46.32,
+          "min_clearance_m": 10.9,
+          "min_fresnel_ratio": 5.303
+        }
+      },
+      "confirmed_degree": 22,
+      "backbone_links": [
+        {
+          "to_station_candidate": 145,
+          "to_site": "SL2",
+          "distance_km": 46.32,
+          "min_clearance_m": 10.9,
+          "min_fresnel_ratio": 5.303,
+          "edge_score": 0.6035
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "candidate_id": 233,
+      "site_id": 24,
+      "site_key": "Site20",
+      "blob_id": 1,
+      "blob_area_km2": 186.765225,
+      "x": 72972.5,
+      "y": 115427.5,
+      "z": 5987.69,
+      "lon": 32.3008,
+      "lat": -85.49887,
+      "slope_deg": 13.65,
+      "toterr_m": 0.256,
+      "point_score": 0.6246,
+      "score_parts": {
+        "slope": 0.3174,
+        "uncert": 0.7959,
+        "elev": 0.7315,
+        "blob": 0.8736
+      },
+      "selection": {
+        "order": 7,
+        "kind": "frontier_link",
+        "segment": 1,
+        "candidate_id": 233,
+        "site_key": "Site20",
+        "point_score": 0.6246,
+        "confirmed_degree": 108,
+        "covered_before": 148,
+        "covered_after": 201,
+        "newly_covered": 53,
+        "via": {
+          "from_candidate_id": 60,
+          "from_site_key": "SL3",
+          "edge_score": 0.6594,
+          "adjusted_score": 0.4579,
+          "novelty_fraction": 0.4907,
+          "distance_km": 156.49,
+          "min_clearance_m": 11.0,
+          "min_fresnel_ratio": 9.753
+        }
+      },
+      "confirmed_degree": 108,
+      "backbone_links": [
+        {
+          "to_station_candidate": 60,
+          "to_site": "SL3",
+          "distance_km": 156.49,
+          "min_clearance_m": 11.0,
+          "min_fresnel_ratio": 9.753,
+          "edge_score": 0.6594
+        },
+        {
+          "to_station_candidate": 14,
+          "to_site": "LM7",
+          "distance_km": 125.31,
+          "min_clearance_m": 9.6,
+          "min_fresnel_ratio": 5.931,
+          "edge_score": 0.6488
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "candidate_id": 14,
+      "site_id": 10,
+      "site_key": "LM7",
+      "blob_id": 1,
+      "blob_area_km2": 370.5829,
+      "x": 72382.5,
+      "y": -9982.5,
+      "z": 322.66,
+      "lon": 97.85231,
+      "lat": -87.59074,
+      "slope_deg": 2.26,
+      "toterr_m": 0.824,
+      "point_score": 0.8724,
+      "score_parts": {
+        "slope": 0.8869,
+        "uncert": 0.5482,
+        "elev": 0.9404,
+        "blob": 0.988
+      },
+      "selection": {
+        "order": 8,
+        "kind": "frontier_link",
+        "segment": 1,
+        "candidate_id": 14,
+        "site_key": "LM7",
+        "point_score": 0.8724,
+        "confirmed_degree": 19,
+        "covered_before": 201,
+        "covered_after": 210,
+        "newly_covered": 9,
+        "via": {
+          "from_candidate_id": 233,
+          "from_site_key": "Site20",
+          "edge_score": 0.6488,
+          "adjusted_score": 0.4439,
+          "novelty_fraction": 0.4737,
+          "distance_km": 125.31,
+          "min_clearance_m": 9.6,
+          "min_fresnel_ratio": 5.931
+        }
+      },
+      "confirmed_degree": 19,
+      "backbone_links": [
+        {
+          "to_station_candidate": 233,
+          "to_site": "Site20",
+          "distance_km": 125.31,
+          "min_clearance_m": 9.6,
+          "min_fresnel_ratio": 5.931,
+          "edge_score": 0.6488
+        }
+      ]
+    }
+  ],
+  "selection_provenance": [
+    {
+      "order": 1,
+      "kind": "segment_start",
+      "segment": 1,
+      "candidate_id": 5,
+      "site_key": "LM8",
+      "hub_score": 1.8483,
+      "point_score": 0.9028,
+      "confirmed_degree": 65,
+      "covered_before": 0,
+      "covered_after": 66,
+      "newly_covered": 66,
+      "via": null
+    },
+    {
+      "order": 2,
+      "kind": "frontier_link",
+      "segment": 1,
+      "candidate_id": 60,
+      "site_key": "SL3",
+      "point_score": 0.803,
+      "confirmed_degree": 45,
+      "covered_before": 66,
+      "covered_after": 98,
+      "newly_covered": 32,
+      "via": {
+        "from_candidate_id": 5,
+        "from_site_key": "LM8",
+        "edge_score": 0.6725,
+        "adjusted_score": 0.5559,
+        "novelty_fraction": 0.7111,
+        "distance_km": 112.84,
+        "min_clearance_m": 9.8,
+        "min_fresnel_ratio": 5.194
+      }
+    },
+    {
+      "order": 3,
+      "kind": "frontier_link",
+      "segment": 1,
+      "candidate_id": 200,
+      "site_key": "SL3",
+      "point_score": 0.6601,
+      "confirmed_degree": 9,
+      "covered_before": 98,
+      "covered_after": 106,
+      "newly_covered": 8,
+      "via": {
+        "from_candidate_id": 60,
+        "from_site_key": "SL3",
+        "edge_score": 0.5223,
+        "adjusted_score": 0.4874,
+        "novelty_fraction": 0.8889,
+        "distance_km": 6.72,
+        "min_clearance_m": 9.7,
+        "min_fresnel_ratio": 7.918
+      }
+    },
+    {
+      "order": 4,
+      "kind": "frontier_link",
+      "segment": 1,
+      "candidate_id": 227,
+      "site_key": "Site42",
+      "point_score": 0.6356,
+      "confirmed_degree": 18,
+      "covered_before": 106,
+      "covered_after": 123,
+      "newly_covered": 17,
+      "via": {
+        "from_candidate_id": 200,
+        "from_site_key": "SL3",
+        "edge_score": 0.6116,
+        "adjusted_score": 0.5912,
+        "novelty_fraction": 0.9444,
+        "distance_km": 105.19,
+        "min_clearance_m": 13.3,
+        "min_fresnel_ratio": 13.728
+      }
+    },
+    {
+      "order": 5,
+      "kind": "frontier_link",
+      "segment": 1,
+      "candidate_id": 145,
+      "site_key": "SL2",
+      "point_score": 0.7113,
+      "confirmed_degree": 13,
+      "covered_before": 123,
+      "covered_after": 131,
+      "newly_covered": 8,
+      "via": {
+        "from_candidate_id": 227,
+        "from_site_key": "Site42",
+        "edge_score": 0.6153,
+        "adjusted_score": 0.4733,
+        "novelty_fraction": 0.6154,
+        "distance_km": 102.78,
+        "min_clearance_m": 11.9,
+        "min_fresnel_ratio": 10.844
+      }
+    },
+    {
+      "order": 6,
+      "kind": "frontier_link",
+      "segment": 1,
+      "candidate_id": 12,
+      "site_key": "NPA",
+      "point_score": 0.8826,
+      "confirmed_degree": 22,
+      "covered_before": 131,
+      "covered_after": 148,
+      "newly_covered": 17,
+      "via": {
+        "from_candidate_id": 145,
+        "from_site_key": "SL2",
+        "edge_score": 0.6035,
+        "adjusted_score": 0.5212,
+        "novelty_fraction": 0.7727,
+        "distance_km": 46.32,
+        "min_clearance_m": 10.9,
+        "min_fresnel_ratio": 5.303
+      }
+    },
+    {
+      "order": 7,
+      "kind": "frontier_link",
+      "segment": 1,
+      "candidate_id": 233,
+      "site_key": "Site20",
+      "point_score": 0.6246,
+      "confirmed_degree": 108,
+      "covered_before": 148,
+      "covered_after": 201,
+      "newly_covered": 53,
+      "via": {
+        "from_candidate_id": 60,
+        "from_site_key": "SL3",
+        "edge_score": 0.6594,
+        "adjusted_score": 0.4579,
+        "novelty_fraction": 0.4907,
+        "distance_km": 156.49,
+        "min_clearance_m": 11.0,
+        "min_fresnel_ratio": 9.753
+      }
+    },
+    {
+      "order": 8,
+      "kind": "frontier_link",
+      "segment": 1,
+      "candidate_id": 14,
+      "site_key": "LM7",
+      "point_score": 0.8724,
+      "confirmed_degree": 19,
+      "covered_before": 201,
+      "covered_after": 210,
+      "newly_covered": 9,
+      "via": {
+        "from_candidate_id": 233,
+        "from_site_key": "Site20",
+        "edge_score": 0.6488,
+        "adjusted_score": 0.4439,
+        "novelty_fraction": 0.4737,
+        "distance_km": 125.31,
+        "min_clearance_m": 9.6,
+        "min_fresnel_ratio": 5.931
+      }
+    }
+  ],
+  "backbone": [
+    {
+      "i": 5,
+      "j": 60,
+      "distance_m": 112843.20684261949,
+      "min_clearance_m": 9.822410648223013,
+      "min_fresnel_ratio": 5.194311181506974,
+      "margin_score": 0.5327413688274101,
+      "dist_score": 0.7511431516116601,
+      "quality_score": 0.8528774223219112,
+      "score": 0.6724625414326104
+    },
+    {
+      "i": 60,
+      "j": 200,
+      "distance_m": 6721.486352005869,
+      "min_clearance_m": 9.678301045903936,
+      "min_fresnel_ratio": 7.918134075194431,
+      "margin_score": 0.5322610034863464,
+      "dist_score": 0.18332329846484147,
+      "quality_score": 0.7315307146773457,
+      "score": 0.5222543758393452
+    },
+    {
+      "i": 200,
+      "j": 227,
+      "distance_m": 105185.18453945583,
+      "min_clearance_m": 13.29464868712239,
+      "min_fresnel_ratio": 13.728462311398307,
+      "margin_score": 0.5443154956237413,
+      "dist_score": 0.7252075031997939,
+      "quality_score": 0.6478474839953787,
+      "score": 0.611553493650443
+    },
+    {
+      "i": 145,
+      "j": 227,
+      "distance_m": 102784.32207232321,
+      "min_clearance_m": 11.938887766795233,
+      "min_fresnel_ratio": 10.844016947794174,
+      "margin_score": 0.5397962925559842,
+      "dist_score": 0.7168832613205696,
+      "quality_score": 0.6734574362494362,
+      "score": 0.6153120294169369
+    },
+    {
+      "i": 12,
+      "j": 145,
+      "distance_m": 46321.00860218553,
+      "min_clearance_m": 10.885969632538036,
+      "min_fresnel_ratio": 5.3031527055062595,
+      "margin_score": 0.5362865654417934,
+      "dist_score": 0.48125361610166384,
+      "quality_score": 0.7969586197932843,
+      "score": 0.6034815918792148
+    },
+    {
+      "i": 60,
+      "j": 233,
+      "distance_m": 156487.33790696017,
+      "min_clearance_m": 10.986350406194106,
+      "min_fresnel_ratio": 9.75330791047308,
+      "margin_score": 0.536621168020647,
+      "dist_score": 0.8845545147331513,
+      "quality_score": 0.7138048391359081,
+      "score": 0.6593629386977262
+    },
+    {
+      "i": 14,
+      "j": 233,
+      "distance_m": 125314.11765911007,
+      "min_clearance_m": 9.560833762865514,
+      "min_fresnel_ratio": 5.931105537126193,
+      "margin_score": 0.5318694458762184,
+      "dist_score": 0.7915621190377609,
+      "quality_score": 0.7485013696735952,
+      "score": 0.6487975576477399
+    }
+  ]
+}

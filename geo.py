@@ -10,7 +10,7 @@ from lunar_surface import LunarSurface
 from rendering import render_lunar_surface
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-DEM_PATH = PROJECT_ROOT / "topography" / "LDEM_80S_80MPP_ADJ.tiff"
+DEM_PATH = PROJECT_ROOT / "data" / "topography" / "LDEM_80S_80MPP_ADJ.tiff"
 
 ZSCALE = 3.0
 STRIDE = 4

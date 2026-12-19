@@ -1,0 +1,26 @@
+{
+  "base": "design_params.json",
+  "objective_weights": {
+    "coverage": 1.0,
+    "towers": 0.02,
+    "backbone_km": 0.0002
+  },
+  "configs": [
+    {
+      "name": "sweep_t4",
+      "params": { "towers": 4 }
+    },
+    {
+      "name": "sweep_t8",
+      "params": { "towers": 8 }
+    },
+    {
+      "name": "sweep_t12",
+      "params": { "towers": 12 }
+    },
+    {
+      "name": "sweep_ka",
+      "params": { "towers": 8, "band": "Ka", "dish_m": 0.3, "rate_mbps": 25, "mast_m": 15 }
+    }
+  ]
+}

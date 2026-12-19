@@ -1,0 +1,725 @@
+{
+  "master": {
+    "crs": "PROJCS[\"Moon (2015) - Sphere / Ocentric / South Polar\",GEOGCS[\"Moon (2015) - Sphere / Ocentric\",DATUM[\"Moon (2015) - Sphere\",SPHEROID[\"Moon (2015) - Sphere\",1737400,0,AUTHORITY[\"IAU\",\"30100\"]],AUTHORITY[\"IAU\",\"30100\"]],PRIMEM[\"Reference Meridian\",0,AUTHORITY[\"IAU\",\"30100\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"IAU\",\"30100\"]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH],AUTHORITY[\"IAU\",\"30135\"]]",
+    "transform": [
+      80.0,
+      0.0,
+      -304000.0,
+      0.0,
+      -80.0,
+      304000.0
+    ],
+    "shape": [
+      7600,
+      7600
+    ]
+  },
+  "sites": [
+    {
+      "site_id": 1,
+      "key": "DM1",
+      "name": "Amundsen rim",
+      "bounds": [
+        154000.0,
+        51500.0,
+        174000.0,
+        71500.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 2,
+      "key": "DM2",
+      "name": "Nobile rim 2",
+      "bounds": [
+        147000.0,
+        85000.0,
+        167000.0,
+        105000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 3,
+      "key": "Haworth",
+      "name": "Haworth",
+      "bounds": [
+        -52900.0,
+        75600.0,
+        -23100.0,
+        105400.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 5960,
+      "height": 5960,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 888.04
+    },
+    {
+      "site_id": 4,
+      "key": "LM1",
+      "name": "Shackleton Rim B",
+      "bounds": [
+        2000.0,
+        -2000.0,
+        22000.0,
+        18000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 5,
+      "key": "LM2",
+      "name": "Shoemaker Rim A",
+      "bounds": [
+        2000.0,
+        47000.0,
+        22000.0,
+        67000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 6,
+      "key": "LM3",
+      "name": "Shoemaker Rim B",
+      "bounds": [
+        4000.0,
+        37000.0,
+        24000.0,
+        57000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 7,
+      "key": "LM4",
+      "name": "Shoemaker Rim C",
+      "bounds": [
+        9000.0,
+        15000.0,
+        29000.0,
+        35000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 8,
+      "key": "LM5",
+      "name": "Shoemaker Rim D",
+      "bounds": [
+        30000.0,
+        1000.0,
+        50000.0,
+        21000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 9,
+      "key": "LM6",
+      "name": "Shoemaker Rim E",
+      "bounds": [
+        49000.0,
+        10000.0,
+        69000.0,
+        30000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 10,
+      "key": "LM7",
+      "name": "Faustini Rim A",
+      "bounds": [
+        54000.0,
+        -10000.0,
+        74000.0,
+        10000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 11,
+      "key": "LM8",
+      "name": "Shoemaker Rim F",
+      "bounds": [
+        60000.0,
+        30000.0,
+        80000.0,
+        50000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 12,
+      "key": "NPA",
+      "name": "Cabeus exterior wall 1",
+      "bounds": [
+        -98500.0,
+        19500.0,
+        -78500.0,
+        39500.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 13,
+      "key": "NPB",
+      "name": "Amundsen 1",
+      "bounds": [
+        175000.0,
+        -8500.0,
+        195000.0,
+        11500.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 14,
+      "key": "NPC",
+      "name": "Idel'son L crater 1",
+      "bounds": [
+        122500.0,
+        -109500.0,
+        142500.0,
+        -89500.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 15,
+      "key": "NPD",
+      "name": "Malapert crater 1",
+      "bounds": [
+        13000.0,
+        146000.0,
+        33000.0,
+        166000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 16,
+      "key": "SL2",
+      "name": "de Gerlache rim",
+      "bounds": [
+        -58500.0,
+        13000.0,
+        -38500.0,
+        33000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 17,
+      "key": "SL3",
+      "name": "Connecting ridge extension",
+      "bounds": [
+        -38700.0,
+        -16100.0,
+        -18700.0,
+        3900.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 18,
+      "key": "Shoemaker",
+      "name": "Shoemaker",
+      "bounds": [
+        66000.0,
+        29000.0,
+        86000.0,
+        49000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 19,
+      "key": "Site01",
+      "name": "Connecting ridge",
+      "bounds": [
+        -19000.0,
+        -20000.0,
+        -3000.0,
+        -4000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 3200,
+      "height": 3200,
+      "products": [
+        "ldec",
+        "roi",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 256.0
+    },
+    {
+      "site_id": 20,
+      "key": "Site04",
+      "name": "Shackleton rim",
+      "bounds": [
+        -9000.0,
+        -15000.0,
+        7000.0,
+        1000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 3200,
+      "height": 3200,
+      "products": [
+        "ldec",
+        "roi",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 256.0
+    },
+    {
+      "site_id": 21,
+      "key": "Site06",
+      "name": "Nobile rim 1",
+      "bounds": [
+        74000.0,
+        100000.0,
+        94000.0,
+        120000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    },
+    {
+      "site_id": 22,
+      "key": "Site07",
+      "name": "Peak near Shackleton",
+      "bounds": [
+        22000.0,
+        -28000.0,
+        38000.0,
+        -12000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 3200,
+      "height": 3200,
+      "products": [
+        "ldec",
+        "roi",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 256.0
+    },
+    {
+      "site_id": 23,
+      "key": "Site11",
+      "name": "de Gerlache rim",
+      "bounds": [
+        -45000.0,
+        7000.0,
+        -29000.0,
+        23000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 3200,
+      "height": 3200,
+      "products": [
+        "ldec",
+        "roi",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 256.0
+    },
+    {
+      "site_id": 24,
+      "key": "Site20",
+      "name": "Leibnitz beta plateau",
+      "bounds": [
+        65000.0,
+        110000.0,
+        81000.0,
+        126000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 3200,
+      "height": 3200,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 256.0
+    },
+    {
+      "site_id": 25,
+      "key": "Site20v2",
+      "name": "Leibnitz beta plateau (extended)",
+      "bounds": [
+        60000.0,
+        105000.0,
+        86000.0,
+        131000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 5200,
+      "height": 5200,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 676.0
+    },
+    {
+      "site_id": 26,
+      "key": "Site23",
+      "name": "Malapert massif",
+      "bounds": [
+        -11000.0,
+        111000.0,
+        10000.0,
+        132000.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4200,
+      "height": 4200,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 441.0
+    },
+    {
+      "site_id": 27,
+      "key": "Site42",
+      "name": "de Gerlache-Kocher massif",
+      "bounds": [
+        -123400.0,
+        -66100.0,
+        -103400.0,
+        -46100.0
+      ],
+      "res_m": [
+        5.0,
+        5.0
+      ],
+      "width": 4000,
+      "height": 4000,
+      "products": [
+        "ldec",
+        "slp",
+        "slperr",
+        "surf",
+        "toterr",
+        "xyzi"
+      ],
+      "area_km2": 400.0
+    }
+  ]
+}

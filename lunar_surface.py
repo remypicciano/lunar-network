@@ -120,6 +120,7 @@ class LunarSurface:
 
     DEFAULT_PATH: ClassVar[Path] = (
         Path(__file__).resolve().parent
+        / "data"
         / "topography"
         / "LDEM_80S_80MPP_ADJ.tiff"
     )
