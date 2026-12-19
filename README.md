@@ -91,7 +91,7 @@ terrain NASA has already flagged as promising, and at **16× finer resolution**.
 
 The 5 m tiles live in `data/lola_5mpp/` (see `data/README.md`). They use the
 **same south polar stereographic plane** as the master 80 m DEM
-(`topography/LDEM_80S_80MPP_ADJ.tiff`), so no re-registration is needed — they
+(`data/topography/LDEM_80S_80MPP_ADJ.tiff`), so no re-registration is needed — they
 are patches of one coordinate plane.
 
 Two artifacts make them usable:
@@ -158,6 +158,45 @@ Current result: **1,947 eligible areas, 9,306 km²** surviving out of
 10,885 km² of valid 5 m terrain (85.5%). Optional stricter modes:
 `--conservative` (slope + slope uncertainty ≤ 20°) and `--max-toterr <m>`.
 
+**Where the chunks live, and how to get/use a different set.** The files above
+in `data/derived/` are the *default* parameterisation, produced by
+`python areas.py`. They are the authoritative store — the 5 m blob rasters are
+the chunks themselves, the index is their metadata; the 80 m raster is display
+only. To change parameters (or source dataset) without destroying the default
+set, write a **variant** to its own paths and point downstream tools at it:
+
+```
+# different filter parameters -> separate store, defaults untouched
+python areas.py --slope 10 --min-area-km2 0.05 \
+    --out-dir data/derived/areas_slope10 \
+    --index data/derived/areas_slope10_index.json \
+    --master-out data/derived/eligible_slope10_80m.tif
+
+# use that variant for placement / rendering
+python place.py --areas-index data/derived/areas_slope10_index.json
+python rendering.py --areas --areas-index data/derived/areas_slope10_index.json
+```
+
+A completely different source dataset (other tiles/master DEM) plugs in via
+`--site-dir` / `--master-dem` on `place.py` (and
+`SiteRegistry.from_directory(dir, master)` + `build_areas(registry=...)`
+programmatically). In code or a notebook, the chunk API is:
+
+```python
+from areas import list_blobs, blob_mask, sample_in_blob, load_areas_index
+
+blobs = list_blobs(min_area_km2=10.0)        # metadata for all chunks, largest first
+mask  = blob_mask("Site23", 1)               # bool raster of one chunk (5 m grid)
+pts   = sample_in_blob("Site23", 1, n=100)   # x/y/z/lon/lat/slope/toterr inside a chunk
+idx   = load_areas_index("data/derived/areas_slope10_index.json")  # a variant store
+pts   = sample_in_blob("Site23", 1, n=100, index=idx)
+```
+
+Those sampled points (or blob centroids from the index) are what downstream
+tests consume — e.g. feed any two into `los.link_clearance(...)`. Raw inputs
+(`data/lola_5mpp/`, master DEM) are never modified; every variant is derived
+and regenerable.
+
 ![Figure 4](figures/eligible_areas_3d.png)
 *The filtered eligible areas in 3D: tinted = surviving 5 m areas, red = removed
 by the slope filter (`python rendering.py --areas`).*
@@ -174,7 +213,7 @@ the expensive full-resolution gradient pass):
 ```
 python pipeline.py --steps all                 # slope, labels, candidates, areas, figures
 python pipeline.py --steps areas,figures       # just the eligible areas + 3D view (default-ish)
-python pipeline.py                             # labels, candidates, areas, figures
+python pipeline.py                             # labels, candidates, areas, placement, figures
 ```
 
 Each step is also runnable on its own (`gradient.py`, `overlay.py`,
@@ -218,19 +257,96 @@ tubes coloured by edge score (`python place.py && python rendering.py --placemen
 **Interactive version:** [`figures/placement_3d.html`](figures/placement_3d.html)
 (offline vtk.js; legend lists each station with its point score).
 
-| Station | Site | lon / lat | Key links |
-|---|---|---|---|
-| ANT-1 | LM8 Shoemaker Rim F | 60.7° / −87.2° | hub, 65 confirmed links |
-| ANT-2 | SL3 Connecting ridge ext. | −97.2° / −89.0° | relay pair with ANT-3 |
-| ANT-3 | SL3 Connecting ridge ext. | −110.0° / −89.1° | short hop west |
-| ANT-4 | Site42 de Gerlache-Kocher | −119.5° / −85.7° | far-west anchor |
-| ANT-5 | SL2 de Gerlache rim | −71.8° / −88.2° | mid-west |
-| ANT-6 | NPA Cabeus exterior wall | −66.8° / −86.7° | flat, low-slope spur |
-| ANT-7 | Site20 Leibnitz beta plateau | 32.3° / −85.5° | highest hub (108 links) |
-| ANT-8 | LM7 Faustini Rim A | 97.9° / −87.6° | east anchor |
+| Station | Site | lon / lat | z (m) | Score | Confirmed links | Why picked |
+|---|---|---|---|---|---|---|
+| ANT-1 | LM8 Shoemaker Rim F | 60.71° / -87.18° | 685 | 0.903 | 65 | segment hub (hub score 1.8483) |
+| ANT-2 | SL3 Connecting ridge extension | -97.23° / -89.05° | 1384 | 0.803 | 45 | best frontier link: candidate 5 (LM8), adjusted 0.5559 |
+| ANT-3 | SL3 Connecting ridge extension | -109.98° / -89.14° | 1115 | 0.660 | 9 | best frontier link: candidate 60 (SL3), adjusted 0.4874 |
+| ANT-4 | Site42 de Gerlache-Kocher massif | -119.47° / -85.69° | 1885 | 0.636 | 18 | best frontier link: candidate 200 (SL3), adjusted 0.5912 |
+| ANT-5 | SL2 de Gerlache rim | -71.75° / -88.24° | 665 | 0.711 | 13 | best frontier link: candidate 227 (Site42), adjusted 0.4733 |
+| ANT-6 | NPA Cabeus exterior wall 1 | -66.79° / -86.72° | -1427 | 0.883 | 22 | best frontier link: candidate 145 (SL2), adjusted 0.5212 |
+| ANT-7 | Site20 Leibnitz beta plateau | 32.30° / -85.50° | 5988 | 0.625 | 108 | best frontier link: candidate 60 (SL3), adjusted 0.4579 |
+| ANT-8 | LM7 Faustini Rim A | 97.85° / -87.59° | 323 | 0.872 | 19 | best frontier link: candidate 233 (Site20), adjusted 0.4439 |
+
+*Table generated by the program (`python place.py --markdown`, from
+`data/derived/placement.json`) — not hand-entered. The full per-station
+reasoning (score parts, winning link, coverage gained) is printed by
+`python place.py --explain` and stored under each station's `selection` key.*
 
 Full coordinates, per-station score breakdowns and link metrics are in
 `data/derived/placement.json`. Try other philosophies with e.g.
 `python place.py --w-margin 0.7 --w-dist 0.1` (safety-first) or
 `--w-elev 0.5` (high-ground-first); the JSON records exactly which weights
 produced each result.
+
+### Design Your Own Network (`design.py`)
+
+`design.py` is the parameter-driven front-end: edit **`design_params.json`**
+(project root), run one command, and it finds locations on the real
+GeoTIFF/topography that **maximize coverage** for that tower count, subject to
+LOS + Fresnel + link-budget compatibility on every hop, then renders HTML.
+No long flag chains — parameters live in the JSON file (unknown keys are an
+error, so typos can't silently do nothing).
+
+```
+python design.py                        # reads ./design_params.json
+python design.py --config other.json   # a different parameter set
+python design.py --interactive          # answer prompts, starting from the JSON values
+```
+
+From your own Python file instead:
+
+```python
+from design import DesignParams, build_design
+build_design(DesignParams(name="ka12", towers=12, band="Ka", mast_m=15,
+                          dish_m=0.3, rate_mbps=10, slope_deg=15))
+```
+
+Key `design_params.json` fields: `name`, `towers`, `base_site` (or `base_xy` /
+`base_lonlat`), `band` (S/C/X/Ku/Ka) or `freq_ghz`, `mast_m`, `dish_m`,
+`tx_w`, `rate_mbps`, `slope_deg`, `min_area_km2`, `conservative`,
+`min_spacing_km`, `max_range_km`, `seed`. Changing `slope_deg`/`min_area_km2`
+builds a variant chunk store under the design's own directory; the default
+store is reused otherwise and never overwritten.
+
+Outputs per design: `data/derived/design/<name>/placement.json` (stations
+with selection provenance, relay hops, backbone, coverage), the exact
+`design_params.json` used, `candidates.csv`, `placement_edges.jsonl`, and
+**`figures/design_<name>_3d.html`** (+ PNG) — stations with signs, backbone
+tubes, amber relay dots, and every candidate shown green (covered within one
+confirmed hop of a tower) or red (not yet covered), so the coverage result is
+visible at a glance.
+
+**Takeaway so far.** (1) Slope-filtered 5 m chunks keep 85% of NASA-vetted
+terrain — plenty of room. (2) Geometry, not power, is the binding constraint
+for directional links: with ≥0.3 m dishes the link budget closes with tens of
+dB to spare at 100+ km, so Fresnel clearance decides which hops exist.
+(3) Coverage-greedy placement (62% of candidates covered by 8 towers, base at
+Shackleton rim) beats a purely connectivity-first pick (50%) — the objective
+you choose changes the answer, which is why the parameters are explicit and
+recorded. (4) Towers alone don't connect everything: cheapest-path backbones
+need relay hops on real terrain, and those relays — or passive reflectors on
+the same high points — are where the next innovation tests bite.
+
+### Testing a Series of Possibilities (`experiments.py`)
+
+For exploring *many* parameter combinations without hand-running designs:
+
+- **Sweep:** edit `experiments.json` (base + named override sets), run
+  `python experiments.py --file experiments.json`.
+- **Bayesian optimization (ML):** `python experiments.py --bo --init 4
+  --iterations 12` — a Gaussian-process surrogate (numpy-only, in
+  `experiments.py`) learns parameters → objective from completed trials and
+  Expected Improvement picks each next trial. Searched dimensions: towers,
+  mast, dish, rate, frequency, spacing, range. Each trial is still *exactly*
+  evaluated by `design.build_design` (fast tier); the ML only decides what to
+  try next, balancing exploration against exploitation.
+
+Objective maximized: `coverage − 0.02·towers − 0.0002·backbone_km`
+(weights configurable in the sweep spec). Every trial is logged to
+`data/derived/experiments/<mode>_results.jsonl` + `.csv`, the Pareto front
+(coverage vs towers vs backbone length) is computed, and the best design is
+rendered to `figures/design_<name>_3d.html`. This is the system for asking
+"what if…" repeatedly — e.g. tower count 4/8/12/16, S- vs Ka-band, tall-mast
+vs many-small-towers — and watching the trade-off curve emerge instead of
+committing to one guess.
